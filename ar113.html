@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بنك اختبارات AR113 · باسم حماده</title>
+  <style>
+    :root {
+      --bg-void: #040509;
+      --bg-deep: #090c14;
+      --bg-card: rgba(15, 20, 32, 0.78);
+      --bg-card-hover: rgba(22, 30, 48, 0.88);
+      --bg-elevated: rgba(28, 38, 60, 0.86);
+      --crystal-50: #f8fcff;
+      --crystal-100: #e6f6ff;
+      --crystal-200: #bae6fd;
+      --crystal-300: #7dd3fc;
+      --crystal-400: #38bdf8;
+      --crystal-500: #0ea5e9;
+      --ice-muted: #94a3b8;
+      --ice-dim: #64748b;
+      --border-crystal: rgba(186, 230, 253, 0.22);
+      --border-crystal-strong: rgba(186, 230, 253, 0.56);
+      --border-subtle: rgba(226, 232, 240, 0.1);
+      --ok-bg: rgba(16, 185, 129, 0.14);
+      --ok-border: rgba(52, 211, 153, 0.55);
+      --ok-text: #6ee7b7;
+      --err-bg: rgba(244, 63, 94, 0.14);
+      --err-border: rgba(251, 113, 133, 0.55);
+      --err-text: #fda4af;
+      --radius-lg: 20px;
+      --radius-md: 13px;
+      --radius-sm: 9px;
+      --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.55);
+      --shadow-crystal: 0 0 32px rgba(125, 211, 252, 0.13);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Cairo', 'Tajawal', Tahoma, Arial, sans-serif;
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(ellipse 75% 45% at 50% -12%, rgba(125, 211, 252, 0.16), transparent 62%),
+        radial-gradient(ellipse 50% 35% at 92% 18%, rgba(224, 242, 254, 0.08), transparent 55%),
+        radial-gradient(ellipse 55% 40% at 8% 82%, rgba(56, 189, 248, 0.09), transparent 60%);
+      color: var(--crystal-50);
+      line-height: 1.75;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Crystal Glass Header */
+    .hero-header {
+      position: relative;
+      border-bottom: 1px solid var(--border-crystal);
+      background: linear-gradient(180deg, rgba(14, 19, 31, 0.94) 0%, rgba(7, 9, 16, 0.92) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 24px 18px 22px;
+      overflow: hidden;
+    }
+
+    .hero-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45) 22%, var(--crystal-300) 50%, rgba(255,255,255,0.45) 78%, transparent);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-crest {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(224, 242, 254, 0.22), rgba(56, 189, 248, 0.08), rgba(255, 255, 255, 0.06));
+      border: 1.5px solid var(--border-crystal-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-crystal), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-crest svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .owner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--crystal-100);
+      background: linear-gradient(90deg, rgba(125, 211, 252, 0.18), rgba(255, 255, 255, 0.06));
+      border: 1px solid var(--border-crystal);
+      padding: 2px 12px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .owner-name {
+      font-size: clamp(1.55rem, 3.1vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.25;
+      background: linear-gradient(105deg, #ffffff 0%, var(--crystal-200) 35%, #ffffff 62%, var(--crystal-400) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-sub {
+      font-size: 0.9rem;
+      color: var(--crystal-200);
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .global-summary {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(10, 14, 24, 0.85);
+      border: 1px solid var(--border-crystal);
+      border-radius: 15px;
+      padding: 11px 16px;
+      box-shadow: var(--shadow-crystal), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .global-stat {
+      text-align: center;
+      padding: 0 9px;
+    }
+
+    .global-stat + .global-stat {
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .global-stat-val {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--crystal-300);
+      line-height: 1.2;
+    }
+
+    .global-stat-val.white {
+      color: #ffffff;
+    }
+
+    .global-stat-lbl {
+      font-size: 0.72rem;
+      color: var(--ice-muted);
+    }
+
+    /* Main Content */
+    .main-wrap {
+      padding: 22px 16px 64px;
+    }
+
+    .units-section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+      color: var(--crystal-200);
+      font-weight: 600;
+    }
+
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 11px;
+      margin-bottom: 22px;
+    }
+
+    .unit-tab {
+      position: relative;
+      text-align: right;
+      background: linear-gradient(155deg, rgba(18, 25, 41, 0.84) 0%, rgba(10, 13, 22, 0.92) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      color: var(--crystal-100);
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      backdrop-filter: blur(10px);
+    }
+
+    .unit-tab:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-crystal);
+      background: var(--bg-card-hover);
+    }
+
+    .unit-tab.active {
+      border-color: var(--crystal-300);
+      background: linear-gradient(145deg, rgba(125, 211, 252, 0.16) 0%, rgba(15, 21, 35, 0.94) 75%);
+      box-shadow: 0 8px 26px rgba(56, 189, 248, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .unit-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .unit-num {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--crystal-300);
+    }
+
+    .unit-status-pill {
+      font-size: 0.68rem;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--ice-muted);
+    }
+
+    .unit-status-pill.in-progress {
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--crystal-200);
+    }
+
+    .unit-status-pill.done {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .unit-tab-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .unit-mini-bar {
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-top: 3px;
+    }
+
+    .unit-mini-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--crystal-500), var(--crystal-200), #ffffff);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    .unit-mini-meta {
+      font-size: 0.72rem;
+      color: var(--ice-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Active Unit Dashboard */
+    .unit-dashboard {
+      background: linear-gradient(145deg, rgba(16, 22, 36, 0.88) 0%, rgba(9, 12, 20, 0.94) 100%);
+      border: 1px solid var(--border-crystal);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card), var(--shadow-crystal), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      margin-bottom: 20px;
+      backdrop-filter: blur(12px);
+    }
+
+    .dash-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .dash-kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--crystal-300);
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+    }
+
+    .dash-title {
+      font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .dash-subtitle {
+      font-size: 0.88rem;
+      color: var(--ice-muted);
+      max-width: 740px;
+    }
+
+    .dash-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--crystal-50);
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      border-color: var(--border-crystal-strong);
+      color: #ffffff;
+    }
+
+    .btn-crystal {
+      background: linear-gradient(135deg, #e0f2fe 0%, #7dd3fc 55%, #38bdf8 100%);
+      color: #050810;
+      border-color: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-crystal:hover {
+      filter: brightness(1.07);
+      color: #03050a;
+    }
+
+    .btn-danger {
+      border-color: rgba(251, 113, 133, 0.35);
+      color: var(--err-text);
+      background: rgba(244, 63, 94, 0.09);
+    }
+
+    .btn-danger:hover {
+      background: rgba(244, 63, 94, 0.2);
+      border-color: var(--err-border);
+      color: #ffe4e6;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: rgba(6, 9, 15, 0.76);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-box .val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .stat-box.crystal .val { color: var(--crystal-300); }
+    .stat-box.ok .val { color: var(--ok-text); }
+    .stat-box.err .val { color: var(--err-text); }
+
+    .stat-box .lbl {
+      font-size: 0.76rem;
+      color: var(--ice-muted);
+    }
+
+    .progress-wrap {
+      margin-bottom: 16px;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--crystal-200);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+      border: 1px solid rgba(186, 230, 253, 0.14);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--crystal-500), var(--crystal-300), #ffffff);
+      transition: width 0.35s ease;
+    }
+
+    .filters-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-input {
+      flex: 1 1 220px;
+      max-width: 340px;
+      background: rgba(6, 9, 15, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--crystal-300);
+    }
+
+    .search-input::placeholder {
+      color: var(--ice-dim);
+    }
+
+    .pill {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ice-muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--border-crystal);
+      color: #ffffff;
+    }
+
+    .pill.active {
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.24), rgba(255, 255, 255, 0.1));
+      border-color: var(--crystal-300);
+      color: #ffffff;
+    }
+
+    .topic-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    /* Questions */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .q-card {
+      background: linear-gradient(160deg, rgba(16, 22, 36, 0.82) 0%, rgba(9, 12, 20, 0.92) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.2s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .q-card.is-correct {
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    .q-card.is-wrong {
+      border-color: rgba(251, 113, 133, 0.48);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .q-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.22), rgba(255, 255, 255, 0.08));
+      border: 1px solid var(--border-crystal);
+      color: var(--crystal-200);
+    }
+
+    .q-topic {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--crystal-100);
+    }
+
+    .q-type {
+      font-size: 0.74rem;
+      color: var(--ice-muted);
+    }
+
+    .q-clear-btn {
+      font-family: inherit;
+      font-size: 0.74rem;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--ice-muted);
+      padding: 3px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .q-clear-btn:hover {
+      color: var(--crystal-200);
+      border-color: var(--border-crystal);
+    }
+
+    .q-text {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 9px;
+    }
+
+    .opt-btn {
+      font-family: inherit;
+      text-align: right;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--crystal-100);
+      font-size: 0.93rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.16s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--crystal-300);
+      background: rgba(125, 211, 252, 0.1);
+      color: #ffffff;
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(186, 230, 253, 0.12);
+      color: var(--crystal-200);
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.opt-correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .opt-btn.opt-correct .opt-letter {
+      background: rgba(52, 211, 153, 0.28);
+      color: #ecfdf5;
+    }
+
+    .opt-btn.opt-wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .opt-btn.opt-wrong .opt-letter {
+      background: rgba(251, 113, 133, 0.28);
+      color: #fff1f2;
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .q-exp {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(125, 211, 252, 0.08);
+      border-right: 3px solid var(--crystal-300);
+      font-size: 0.86rem;
+      color: var(--crystal-100);
+      line-height: 1.65;
+    }
+
+    .q-exp strong {
+      color: var(--crystal-300);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-crystal);
+      border-radius: var(--radius-lg);
+      color: var(--ice-muted);
+    }
+
+    /* Topic Summary Table */
+    .summary-card {
+      background: linear-gradient(155deg, rgba(16, 22, 36, 0.86) 0%, rgba(8, 11, 19, 0.94) 100%);
+      border: 1px solid var(--border-crystal);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .summary-card h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--crystal-200);
+      margin-bottom: 4px;
+    }
+
+    .summary-card p {
+      font-size: 0.84rem;
+      color: var(--ice-muted);
+      margin-bottom: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th {
+      color: var(--crystal-200);
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    tbody tr {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(125, 211, 252, 0.08);
+    }
+
+    .pct-bar-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 110px;
+    }
+
+    .pct-mini {
+      flex: 1;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .pct-mini-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--crystal-500), var(--crystal-200));
+    }
+
+    .footer {
+      text-align: center;
+      padding: 22px 16px 36px;
+      font-size: 0.82rem;
+      color: var(--ice-muted);
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 28px;
+    }
+
+    .footer span {
+      color: var(--crystal-200);
+      font-weight: 700;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 10, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 400px;
+      background: #0d121f;
+      border: 1px solid var(--border-crystal-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card), var(--shadow-crystal);
+    }
+
+    .modal-box h3 {
+      font-size: 1.1rem;
+      color: var(--crystal-200);
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      font-size: 0.9rem;
+      color: var(--ice-muted);
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    @media (max-width: 680px) {
+      .stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .global-summary {
+        width: 100%;
+        justify-content: space-around;
+      }
+      .units-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero-header">
+    <div class="container hero-top">
+      <div class="brand-block">
+        <div class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <defs>
+              <linearGradient id="crystalGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="50%" stop-color="#bae6fd"/>
+                <stop offset="100%" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+            <polygon points="12,2 21,9 12,22 3,9" stroke="url(#crystalGrad)" stroke-width="1.7" stroke-linejoin="round" fill="rgba(186,230,253,0.12)"/>
+            <polyline points="3,9 12,12 21,9" stroke="url(#crystalGrad)" stroke-width="1.4" stroke-linejoin="round"/>
+            <line x1="12" y1="2" x2="12" y2="22" stroke="url(#crystalGrad)" stroke-width="1.3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="owner-badge">❖ إعداد وتنسيق خاص</div>
+          <h1 class="owner-name">باسم حماده</h1>
+          <div class="hero-sub">بنك اختبارات AR113 الشامل · مهارات التواصل في اللغة العربية · 5 وحدات · 300 سؤال</div>
+        </div>
+      </div>
+
+      <div class="global-summary" aria-label="التقدم الإجمالي">
+        <div class="global-stat">
+          <div class="global-stat-val white" id="globalAnswered">0 / 300</div>
+          <div class="global-stat-lbl">إجمالي الإجابات</div>
+        </div>
+        <div class="global-stat">
+          <div class="global-stat-val" id="globalPct">0%</div>
+          <div class="global-stat-lbl">نسبة الدقة</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <div class="units-section-label">
+      <span>اختر الوحدة الدراسية</span>
+      <span id="unitsCompletedBadge">0 من 5 وحدات مكتملة</span>
+    </div>
+    <nav class="units-grid" id="unitsNav" aria-label="الوحدات الدراسية"></nav>
+
+    <section class="unit-dashboard" aria-label="لوحة الوحدة الحالية">
+      <div class="dash-header">
+        <div>
+          <div class="dash-kicker" id="unitKicker">AR113 · الوحدة الأولى · 60 سؤال</div>
+          <h2 class="dash-title" id="unitTitle">—</h2>
+          <p class="dash-subtitle" id="unitSubtitle">—</p>
+        </div>
+        <div class="dash-actions">
+          <button type="button" class="btn btn-crystal" id="scrollSummaryBtn">نتيجتك حسب الموضوع</button>
+          <button type="button" class="btn btn-danger" id="resetUnitBtn">إعادة الوحدة</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="val" id="statAnswered">0 / 60</div>
+          <div class="lbl">أجبت عليها</div>
+        </div>
+        <div class="stat-box ok">
+          <div class="val" id="statCorrect">0</div>
+          <div class="lbl">إجابات صحيحة</div>
+        </div>
+        <div class="stat-box err">
+          <div class="val" id="statWrong">0</div>
+          <div class="lbl">إجابات خاطئة</div>
+        </div>
+        <div class="stat-box crystal">
+          <div class="val" id="statPct">0%</div>
+          <div class="lbl">نسبة الصواب</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-labels">
+          <span>تقدّمك في الوحدة</span>
+          <span id="progressText">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="filters-bar">
+        <div class="filter-row">
+          <button type="button" class="pill active" data-status="all">الكل (<span id="cntAll">60</span>)</button>
+          <button type="button" class="pill" data-status="unanswered">لم تُجب (<span id="cntUnanswered">60</span>)</button>
+          <button type="button" class="pill" data-status="wrong">الخاطئة (<span id="cntWrong">0</span>)</button>
+          <button type="button" class="pill" data-status="correct">الصحيحة (<span id="cntCorrect">0</span>)</button>
+          <input type="search" id="searchInput" class="search-input" placeholder="ابحث داخل أسئلة الوحدة..." aria-label="ابحث داخل أسئلة الوحدة" />
+        </div>
+        <div class="topic-pills" id="topicPills"></div>
+      </div>
+    </section>
+
+    <section class="questions-list" id="questionsList" aria-label="قائمة الأسئلة"></section>
+
+    <section class="summary-card" id="topicSummarySection">
+      <h2>نتيجتك حسب الموضوع</h2>
+      <p>تتحدث تلقائياً مع كل إجابة لتوضح أي جزء من الوحدة يحتاج مراجعة (اضغط على أي موضوع لفلترة أسئلته).</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الموضوع</th>
+              <th>الأسئلة</th>
+              <th>أجبت</th>
+              <th>صحيحة</th>
+              <th>النسبة</th>
+            </tr>
+          </thead>
+          <tbody id="topicSummaryBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      إجاباتك محفوظة تلقائياً في هذا المتصفح لكل وحدة على حدة · <span>باسم حماده · AR113</span>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-box">
+      <h3 id="resetModalTitle">إعادة تعيين الوحدة</h3>
+      <p id="resetModalDesc">هل تريد مسح جميع إجاباتك في هذه الوحدة والبدء من جديد؟</p>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="cancelResetBtn">إلغاء</button>
+        <button type="button" class="btn btn-danger" id="confirmResetBtn">نعم، إعادة الوحدة</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const UNITS_DATA = [{"id": 1, "shortTitle": "الوحدة 1", "title": "قطوف من البلاغة", "subtitle": "الفصاحة والبلاغة، علم المعاني، علم البيان، وعلم البديع", "questions": [{"id": 1, "topic": "الفصاحة والبلاغة", "type": "mcq", "q": "ما المقصود بـ «الفصاحة» كما ورد في الوحدة الأولى؟", "options": ["الألفاظ الظاهرة المعنى المألوفة الاستعمال عند العرب", "وجوب مراعاة مقتضى الحال ومطابقة الكلام للمقام", "إيراد المعنى الواحد بطرق متعددة متباينة في الوضوح", "معرفة وجوه تحسين الكلام لفظياً ومعنوياً"], "answer": 0, "exp": "تُعرَّف الفصاحة في المقرر بأنها الألفاظ الظاهرة المعنى المألوفة الاستعمال عند العرب، وتكون وصفاً للكلمة والكلام والمتكلم."}, {"id": 2, "topic": "الفصاحة والبلاغة", "type": "mcq", "q": "ما العيب الذي أخلّ بفصاحة كلمة «مُستَشْزِرات» في قول امرئ القيس: «غدائِرُهُ مُسْتَشْزِراتٌ إلى العُلا»؟", "options": ["التعقيد المعنوي", "تنافر الحروف وثقلها على السمع وصعوبتها على اللسان", "ضعف التأليف النحوي", "عدم مطابقة الكلام لمقتضى الحال"], "answer": 1, "exp": "من شروط فصاحة الكلمة خلوها من تنافر الحروف، وقد عِيبَت كلمة «مستشزرات» (بمعنى مرتفعات) لثقلها وتنافر حروفها."}, {"id": 3, "topic": "الفصاحة والبلاغة", "type": "mcq", "q": "ما العيب الذي أخلّ بفصاحة الكلام في البيت: «وقَبْرُ حَرْبٍ في مكانٍ قفر / وليسَ قربَ قبرِ حربٍ قبر»؟", "options": ["الغرابة في المفردات", "التعقيد المعنوي", "التعقيد اللفظي وقرب مخارج الحروف وتنافر الكلمات", "ضعف التأليف"], "answer": 2, "exp": "أورد المقرر هذا البيت مثالاً على التعقيد اللفظي وقرب مخارج الحروف؛ إذ لا يتهيأ لأحد ترديده ثلاث مرات متواليات دون أن يتلعثم."}, {"id": 4, "topic": "الفصاحة والبلاغة", "type": "mcq", "q": "لماذا عُدّ قول المتنبي في رثاء والدة سيف الدولة: «سَلامُ اللهِ خالقنا حَنوطٌ / على الوجهِ المكفَّنِ بالجمالِ» فصيحاً غير بليغ؟", "options": ["لوجود تنافر حروف في كلمة «حنوط»", "لاحتوائه على تعقيد لفظي", "لخروجه عن القواعد النحوية", "لأنه لا يطابق مقتضى الحال ومقام الرثاء"], "answer": 3, "exp": "ألفاظ البيت فصيحة، لكنه غير بليغ لأنه لا يوافق مقام الرثاء والحزن؛ فالبلاغة هي مطابقة الكلام لمقتضى الحال."}, {"id": 5, "topic": "الفصاحة والبلاغة", "type": "mcq", "q": "من الشاعر الذي احتجّ لمراعاة مقتضى الحال قائلاً عن بيتيه في جاريته: «إن لكلٍّ موضعاً، اعلم أن هذين البيتين عند الجارية هما أحسن من (قفا نبك) عندك»؟", "options": ["بشار بن برد", "أبو الطيب المتنبي", "امرؤ القيس", "ابن زيدون"], "answer": 0, "exp": "قال ذلك بشار بن برد عندما سُئل عن بيتيه في جاريته «ربابةُ ربَّةُ البيتِ...»، مبيناً أن لكل مقام مقالاً."}, {"id": 6, "topic": "الفصاحة والبلاغة", "type": "mcq", "q": "ما العيب المخلّ بالفصاحة في قول الشاعر: «إذا اطلخمَّ الأمرُ... دهاريسا» بحسب تدريبات الوحدة؟", "options": ["التعقيد اللفظي", "الغرابة", "التعقيد المعنوي", "تنافر الكلمات"], "answer": 1, "exp": "ورد في مفتاح إجابات تدريبات الفصاحة والبلاغة أن العيب في هذا البيت هو الغرابة."}, {"id": 7, "topic": "الفصاحة والبلاغة", "type": "tf", "q": "الكلام البليغ يشترط فيه فصاحة مفرداته ومطابقته لمقتضى الحال.", "options": ["صح", "خطأ"], "answer": 0, "exp": "لا يكون الكلام بليغاً إلا إذا جمع بين فصاحة مفرداته وتركيبه ومطابقته لمقتضى الحال."}, {"id": 8, "topic": "الفصاحة والبلاغة", "type": "tf", "q": "كل كلام فصيح يُعدّ بالضرورة كلاماً بليغاً.", "options": ["صح", "خطأ"], "answer": 1, "exp": "ليس كل كلام فصيح بليغاً؛ فإذا طابق المقام كان بليغاً، وإلا بقي فصيحاً غير بليغ."}, {"id": 9, "topic": "الفصاحة والبلاغة", "type": "tf", "q": "مقام الكلام مع النابه يوجب الاختصار والإيجاز، بينما يوجب مع الساذج الشرح والتفصيل والإطالة.", "options": ["صح", "خطأ"], "answer": 0, "exp": "من مقتضى الحال مراعاة حال المخاطب؛ فالنابه يناسبه الإيجاز، والساذج يناسبه الشرح والتفصيل."}, {"id": 10, "topic": "الفصاحة والبلاغة", "type": "tf", "q": "الفصاحة تكون وصفاً للكلمة المفردة فقط، ولا يوصف بها الكلام ولا المتكلم.", "options": ["صح", "خطأ"], "answer": 1, "exp": "تكون الفصاحة وصفاً للكلمة والكلام والمتكلم، لا للكلمة المفردة وحدها."}, {"id": 11, "topic": "علم المعاني: الخبر وأغراضه ومؤكداته", "type": "mcq", "q": "ما التعريف الصحيح لعلم المعاني كما ورد في المقرر؟", "options": ["علم يعرف به إيراد المعنى الواحد بطرق متعددة في درجة الوضوح", "علم يعرف به وجوه تحسين الكلام بعد وضوح الدلالة", "علم يعرف به أحوال اللفظ العربي التي بها يطابق مقتضى الحال", "علم يختص بدراسة أوزان الشعر وقوافيه"], "answer": 2, "exp": "يُعرَّف علم المعاني بأنه علم يعرف به أحوال اللفظ العربي التي بها يطابق مقتضى الحال."}, {"id": 12, "topic": "علم المعاني: الخبر وأغراضه ومؤكداته", "type": "mcq", "q": "ما الغرض الأصلي من الخبر عندما يُلقى لإفادة المخاطب حكماً يجهله، مثل قول ابن مالك: «كلامُنا لفظٌ مفيدٌ كاستقمْ»؟", "options": ["لازم الفائدة", "إظهار الضعف", "التوبيخ", "فائدة الخبر"], "answer": 3, "exp": "إفادة المخاطب حكماً يجهله تُسمّى «فائدة الخبر»، وهي أحد الغرضين الأصليين للخبر."}, {"id": 13, "topic": "علم المعاني: الخبر وأغراضه ومؤكداته", "type": "mcq", "q": "ما الغرض الأصلي من الخبر في قولنا: «إنك تعفو مع المقدرة وتصفح عن الزلة وتسرع إلى النجدة»؟", "options": ["لازم الفائدة", "فائدة الخبر", "الوعظ والإرشاد", "التهديد"], "answer": 0, "exp": "يُقصد به إفادة المخاطب أن المتكلم عالم بالحكم الذي يعرفه المخاطب أصلاً، وهذا يُسمّى «لازم الفائدة»."}, {"id": 14, "topic": "علم المعاني: الخبر وأغراضه ومؤكداته", "type": "mcq", "q": "ما الغرض البلاغي للخبر في قوله تعالى: ﴿قَالَ رَبِّ إِنِّي وَهَنَ الْعَظْمُ مِنِّي وَاشْتَعَلَ الرَّأْسُ شَيْبًا﴾؟", "options": ["التهديد", "إظهار الضعف", "التنزيه", "تحريك الهمة"], "answer": 1, "exp": "خرج الخبر في هذه الآية عن غرضيه الأصليين إلى غرض بلاغي هو إظهار الضعف."}, {"id": 15, "topic": "علم المعاني: الخبر وأغراضه ومؤكداته", "type": "mcq", "q": "ما الغرض البلاغي للخبر في قوله تعالى: ﴿كُلُّ مَنْ عَلَيْهَا فَانٍ﴾؟", "options": ["التوبيخ", "الدعاء", "الوعظ والإرشاد", "لازم الفائدة"], "answer": 2, "exp": "أورد المقرر قوله تعالى: ﴿كُلُّ مَنْ عَلَيْهَا فَانٍ﴾ مثالاً على خروج الخبر لغرض الوعظ والإرشاد."}, {"id": 16, "topic": "علم المعاني: الخبر وأغراضه ومؤكداته", "type": "mcq", "q": "أيٌّ مما يأتي يُعدّ من مؤكدات الخبر الخمسة المذكورة في الوحدة؟", "options": ["لا الناهية الجازمة", "أداة التمني «ليت»", "همزة الاستفهام", "«قد» التي تسبق الفعل الماضي للتحقيق"], "answer": 3, "exp": "مؤكدات الخبر الخمسة في المقرر هي: إنّ، ولام الابتداء، ونونا التوكيد الثقيلة والخفيفة، والقسم، و«قد» التي تسبق الماضي للتحقيق."}, {"id": 17, "topic": "علم المعاني: الخبر وأغراضه ومؤكداته", "type": "tf", "q": "المقصود باحتمال الصدق والكذب في تعريف الخبر هو النظر إلى صدق القائل أو كذبه لا إلى مضمون الخبر ذاته.", "options": ["صح", "خطأ"], "answer": 1, "exp": "الخبر هو الكلام الذي يحتمل الصدق والكذب لذاته، أي بالنظر إلى مضمون الخبر نفسه لا إلى قائله."}, {"id": 18, "topic": "علم المعاني: الخبر وأغراضه ومؤكداته", "type": "tf", "q": "لام الابتداء هي لام مفتوحة تدخل في الأصل على المبتدأ مثل «لزيدٌ قائمٌ»، وقد تتصل باسم «إنّ» مثل «إنَّ من البيان لسحرا».", "options": ["صح", "خطأ"], "answer": 0, "exp": "هذا مطابق تماماً لما ورد في شرح مؤكدات الخبر في الوحدة الأولى."}, {"id": 19, "topic": "علم المعاني: الخبر وأغراضه ومؤكداته", "type": "tf", "q": "الغرض البلاغي من الأسلوب الخبري في جملة «لا يستوي العالم والجاهل» هو التهديد.", "options": ["صح", "خطأ"], "answer": 1, "exp": "الغرض البلاغي من «لا يستوي العالم والجاهل» هو تحريك الهمة، أما التهديد فمثاله «مَنْ أعياهُ داؤُه فعندي دواؤُه»."}, {"id": 20, "topic": "علم المعاني: الخبر وأغراضه ومؤكداته", "type": "tf", "q": "ورد الأسلوب الخبري لغرض الدعاء في قوله تعالى: ﴿غُلَّتْ أَيْدِيهِمْ وَلُعِنُوا بِمَا قَالُوا﴾ كما في تدريبات الوحدة.", "options": ["صح", "خطأ"], "answer": 0, "exp": "في مفتاح إجابات تدريبات علم المعاني، صُنّفت هذه الآية ضمن الأسلوب الخبري الذي غرضه الدعاء."}, {"id": 21, "topic": "علم المعاني: الإنشاء الطلبي", "type": "mcq", "q": "أيٌّ مما يأتي يمثّل صيغ الأمر الأربع المذكورة في الوحدة؟", "options": ["فعل الأمر، والمضارع المجزوم بلام الأمر، واسم فعل الأمر، والمصدر النائب عن فعله", "فعل الأمر، ولا الناهية، والقسم، ولام الابتداء", "فعل الأمر، والمضارع المرفوع، واسم الفاعل، والمصدر المؤول", "المضارع المجزوم بلم، وفعل الأمر، والنداء، والتمني"], "answer": 0, "exp": "للأمر أربع صيغ في المقرر: فعل الأمر (اتقوا الله)، المضارع المجزوم بلام الأمر (لينفق)، اسم فعل الأمر (حي على الصلاة)، والمصدر النائب عن فعله (صبراً آل ياسر)."}, {"id": 22, "topic": "علم المعاني: الإنشاء الطلبي", "type": "mcq", "q": "ما الغرض البلاغي من الأمر في قولنا: «ادفع عن نفسك الموت»؟", "options": ["الإباحة", "التعجيز", "التخيير", "الإرشاد"], "answer": 1, "exp": "خرج الأمر هنا عن معناه الحقيقي إلى غرض التعجيز لأن دفع الموت أمر غير مقدور للمخاطب."}, {"id": 23, "topic": "علم المعاني: الإنشاء الطلبي", "type": "mcq", "q": "ما الغرض البلاغي من النهي في قولنا: «لا تعتذرْ فلن يقبلَ عذرك»؟", "options": ["الحث", "الدعاء", "التيئيس", "النصح"], "answer": 2, "exp": "أورد المقرر هذا المثال ضمن الأغراض البلاغية للنهي دالاً على التيئيس."}, {"id": 24, "topic": "علم المعاني: الإنشاء الطلبي", "type": "mcq", "q": "ما الغرض البلاغي من الاستفهام في قوله تعالى: ﴿هَلْ أَدُلُّكُمْ عَلَىٰ تِجَارَةٍ تُنْجِيكُمْ مِنْ عَذَابٍ أَلِيمٍ﴾؟", "options": ["النفي", "الاستبطاء", "التوبيخ", "التشويق"], "answer": 3, "exp": "وردت هذه الآية في المقرر مثالاً على خروج الاستفهام لغرض التشويق."}, {"id": 25, "topic": "علم المعاني: الإنشاء الطلبي", "type": "mcq", "q": "ما الغرض البلاغي من النداء في قوله تعالى: ﴿يَا حَسْرَتَا عَلَىٰ مَا فَرَّطْتُ فِي جَنْبِ اللَّهِ﴾؟", "options": ["التحسر", "الإغراء", "التحقير", "الدعاء"], "answer": 0, "exp": "خرج أسلوب النداء في هذه الآية إلى الغرض البلاغي المتمثل في التحسر."}, {"id": 26, "topic": "علم المعاني: الإنشاء الطلبي", "type": "mcq", "q": "ما الأداة الأصلية لأسلوب التمني، وما الأدوات الأخرى التي تخرج لمعناه كما ورد في المقرر؟", "options": ["الأصلية «لو»، والأخرى «ليت، هل، يا»", "الأصلية «ليت»، والأخرى «هل، لو، لعل»", "الأصلية «لعل»، والأخرى «ليت، قد، إنّ»", "الأصلية «هل»، والأخرى «ليت، لو، أيا»"], "answer": 1, "exp": "الأداة الأصلية للتمني هي «ليت»، وتخرج أدوات أخرى لمعنى التمني وهي: هل، ولو، ولعل."}, {"id": 27, "topic": "علم المعاني: الإنشاء الطلبي", "type": "tf", "q": "ينقسم الإنشاء إلى طلبي وغير طلبي، ولا يدخل الإنشاء غير الطلبي في مباحث علم المعاني وفقاً للوحدة.", "options": ["صح", "خطأ"], "answer": 0, "exp": "نص المقرر على أن الإنشاء نوعان: طلبي وغير طلبي، وأن غير الطلبي لا يدخل في مباحث علم المعاني."}, {"id": 28, "topic": "علم المعاني: الإنشاء الطلبي", "type": "tf", "q": "للنهي أربع صيغ مختلفة تماماً كأسلوب الأمر.", "options": ["صح", "خطأ"], "answer": 1, "exp": "للنهي صيغة واحدة فقط هي الفعل المضارع المسبوق بـ «لا» الناهية الجازمة."}, {"id": 29, "topic": "علم المعاني: الإنشاء الطلبي", "type": "tf", "q": "إذا صدر الأمر من الأدنى إلى الأعلى خرج عن معناه الحقيقي إلى غرض الدعاء، مثل قوله تعالى: ﴿رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ﴾.", "options": ["صح", "خطأ"], "answer": 0, "exp": "الأمر الحقيقي يكون من الأعلى إلى الأدنى، فإذا صدر من الأدنى إلى الأعلى كان غرضه الدعاء."}, {"id": 30, "topic": "علم المعاني: الإنشاء الطلبي", "type": "tf", "q": "الغرض البلاغي من الاستفهام في قوله تعالى: ﴿مَتَىٰ نَصْرُ اللَّهِ﴾ هو التقرير.", "options": ["صح", "خطأ"], "answer": 1, "exp": "الغرض البلاغي من الاستفهام في قوله تعالى: ﴿مَتَىٰ نَصْرُ اللَّهِ﴾ هو الاستبطاء، أما التقرير فمثاله ﴿أَلَمْ يَأْتِكُمْ نَذِيرٌ﴾."}, {"id": 31, "topic": "علم البيان: التشبيه وأركانه وفوائده", "type": "mcq", "q": "ما الركنان اللذان يُسمّيان «طرفي التشبيه» ولا يصح التشبيه إلا بتوافرهما؟", "options": ["الأداة ووجه الشبه", "المشبه وأداة التشبيه", "المشبه والمشبه به", "المشبه به ووجه الشبه"], "answer": 2, "exp": "يُسمّى المشبه والمشبه به «طرفي التشبيه»، ولا يصح التشبيه إلا بوجودهما معاً."}, {"id": 32, "topic": "علم البيان: التشبيه وأركانه وفوائده", "type": "mcq", "q": "أي أدوات التشبيه الآتية ذكر المقرر أنها أكثر أدوات التشبيه شيوعاً؟", "options": ["شابه وماثل", "مثل وحاكى", "ليت ولعل", "الكاف وكأنّ"], "answer": 3, "exp": "من أدوات التشبيه الكاف وكأنّ ومثل وأفعال مثل شابه وحاكى وماثل، وأكثرها شيوعاً الكاف وكأنّ."}, {"id": 33, "topic": "علم البيان: التشبيه وأركانه وفوائده", "type": "mcq", "q": "ما الفائدة البلاغية للتشبيه في قوله تعالى: ﴿وَلَهُ الْجَوَارِ الْمُنْشَآتُ فِي الْبَحْرِ كَالأَعْلامِ﴾ وقول الشاعر: «كأنك شمس والملوك كواكب»؟", "options": ["المبالغة", "الإيجاز", "تقرير الشبه الظاهري المجرد", "تقريب المعنى البعيد"], "answer": 0, "exp": "المبالغة تكون بتشبيه الشيء بما هو أعظم أو أحسن منه، ومثّل لها المقرر بهذه الآية وهذا البيت."}, {"id": 34, "topic": "علم البيان: التشبيه وأركانه وفوائده", "type": "mcq", "q": "أيٌّ مما يأتي يمثّل «أعلى وجوه» التشبيه في تحقيق الأثر النفسي المقصود كما ورد في الوحدة؟", "options": ["قولنا: «الزرافة مثل الجمل دون سنام»", "قول مجنون ليلى: «كأن القلب ليلة قيل يغدى... قطاة عزها شرك»", "تشبيه الشيء القاسي بالحديد والأسود بالفحم", "وصف المصلوب بالعاشق أو القائم من نعاس"], "answer": 1, "exp": "أعلى وجوه التشبيه ما راعى الجو النفسي ومقتضى الحال، وقد مثّل له المقرر ببيت مجنون ليلى في تشبيه قلبه بالقطاة الواقعة في الشرك."}, {"id": 35, "topic": "علم البيان: التشبيه وأركانه وفوائده", "type": "mcq", "q": "في جملة «العلمُ كالنورِ في الهدايةِ»، ما الركن الذي يمثّله التعبير «في الهداية»؟", "options": ["المشبه", "المشبه به", "وجه الشبه", "أداة التشبيه"], "answer": 2, "exp": "في هذا المثال: العلم (مشبه)، الكاف (أداة التشبيه)، النور (مشبه به)، وفي الهداية (وجه الشبه)."}, {"id": 36, "topic": "علم البيان: التشبيه وأركانه وفوائده", "type": "mcq", "q": "أي الفوائد البلاغية للتشبيه يمثّلها قوله تعالى: ﴿مَثَلُ الَّذِينَ كَفَرُوا بِرَبِّهِمْ أَعْمَالُهُمْ كَرَمَادٍ اشْتَدَّتْ بِهِ الرِّيحُ﴾؟", "options": ["المبالغة", "الأثر النفسي الرديء", "تقرير الشبه الظاهري", "تقريب المعنى البعيد وإظهار الخفي في صورة الجلي"], "answer": 3, "exp": "أورد المقرر هذه الآية أول مثال على فائدة تقريب المعنى البعيد وإظهار الخفي في صورة الجلي."}, {"id": 37, "topic": "علم البيان: التشبيه وأركانه وفوائده", "type": "tf", "q": "لا يجوز في التشبيه حذف أداة التشبيه أو وجه الشبه مطلقاً.", "options": ["صح", "خطأ"], "answer": 1, "exp": "يجوز حذف أداة التشبيه أو وجه الشبه أو كليهما، مثل «العلم كالنور» و«العلم نور»، بينما لا يجوز حذف أحد طرفي التشبيه."}, {"id": 38, "topic": "علم البيان: التشبيه وأركانه وفوائده", "type": "tf", "q": "تشبيه الزرافة بالجمل دون سنام يُعدّ من أوسط وجوه التشبيه لأنه يقتصر على تقرير الشبه الظاهري بلا أثر نفسي.", "options": ["صح", "خطأ"], "answer": 0, "exp": "أوسط وجوه التشبيه هو مجرد تقرير الشبه الظاهري بلا أثر نفسي، ومثاله «الزرافة مثل الجمل دون سنام»."}, {"id": 39, "topic": "علم البيان: التشبيه وأركانه وفوائده", "type": "tf", "q": "وصف المصلوب بالعاشق أو القائم من نعاس يُعدّ مثالاً على أعلى وجوه التشبيه تأثيراً.", "options": ["صح", "خطأ"], "answer": 1, "exp": "هذا من التشبيه الضعيف والرديء الذي يترك أثراً سلبياً ينفّر النفس."}, {"id": 40, "topic": "علم البيان: التشبيه وأركانه وفوائده", "type": "tf", "q": "يُعرَّف علم البيان بأنه أصول وقواعد يعرف بها إيراد المعنى الواحد بطرق متعددة وتراكيب متباينة في درجة الوضوح مع موافقة مقتضى الحال.", "options": ["صح", "خطأ"], "answer": 0, "exp": "هذا هو التعريف الدقيق لعلم البيان كما ورد في مطلع قسم علم البيان بالوحدة."}, {"id": 41, "topic": "علم البيان: الاستعارة والكناية", "type": "mcq", "q": "ما الفرق الجوهري بين الاستعارة والكناية كما أوضحه المقرر؟", "options": ["الكناية لا يمتنع معها إرادة المعنى الأصلي، بخلاف الاستعارة", "الاستعارة تُذكر فيها أداة التشبيه، بينما تُحذف في الكناية", "الكناية من علم البديع، بينما الاستعارة من علم المعاني", "الاستعارة لا تكون إلا في الشعر، والكناية لا تكون إلا في النثر"], "answer": 0, "exp": "الكناية لفظ أريد به لازم معناه مع جواز إرادة المعنى الأصلي، وبذلك تختلف عن الاستعارة التي يمتنع معها إرادة المعنى الأصلي."}, {"id": 42, "topic": "علم البيان: الاستعارة والكناية", "type": "mcq", "q": "ما نوع الاستعارة في قوله تعالى: ﴿لِتُخْرِجَ النَّاسَ مِنَ الظُّلُمَاتِ إِلَى النُّورِ﴾ وقولهم: «طلع البدر علينا من ثنيات الوداع»؟", "options": ["استعارة مكنية", "استعارة تصريحية", "كناية عن صفة", "كناية عن نسبة"], "answer": 1, "exp": "في المثالين حُذف المشبه وصُرّح بالمشبه به (الظلمات والنور، والبدر)، فهي استعارة تصريحية."}, {"id": 43, "topic": "علم البيان: الاستعارة والكناية", "type": "mcq", "q": "ما نوع الاستعارة في قوله تعالى: ﴿وَلَمَّا سَكَتَ عَنْ مُوسَى الْغَضَبُ﴾ وجملة «حدثني التاريخ عن أمجاد أمتي»؟", "options": ["استعارة تصريحية", "تشبيه تام الأركان", "استعارة مكنية", "كناية عن موصوف"], "answer": 2, "exp": "حُذف المشبه به (الإنسان) واقتُصر على ذكر المشبه مع إبقاء صفة من صفات المشبه به (السكوت والتحدث)، فهي استعارة مكنية."}, {"id": 44, "topic": "علم البيان: الاستعارة والكناية", "type": "mcq", "q": "ما نوع الكناية والمراد بها في قوله تعالى: ﴿وَحَمَلْنَاهُ عَلَىٰ ذَاتِ أَلْوَاحٍ وَدُسُرٍ﴾؟", "options": ["كناية عن صفة (السرعة)", "كناية عن نسبة (القوة)", "كناية عن صفة (الندم)", "كناية عن موصوف (السفينة)"], "answer": 3, "exp": "ذُكرت الصفة (ذات ألواح ودسر) دون ذكر الموصوف وهو السفينة، فهي كناية عن موصوف."}, {"id": 45, "topic": "علم البيان: الاستعارة والكناية", "type": "mcq", "q": "ما نوع الكناية في قولنا: «اليُمنُ يتبع ظله والمجد يمشي في ركابه» و«الكرم بين أثوابه»؟", "options": ["كناية عن نسبة", "كناية عن موصوف", "كناية عن صفة", "استعارة مكنية"], "answer": 0, "exp": "في الكناية عن نسبة يُذكر الصفة والموصوف وتُنسب الصفة إلى شيء له تعلق بصاحبها مثل ظله وركابه وأثوابه."}, {"id": 46, "topic": "علم البيان: الاستعارة والكناية", "type": "mcq", "q": "أيٌّ مما يأتي يُعدّ كناية عن صفة (الرفاهية) كما ورد في تدريبات الوحدة؟", "options": ["فلان أطلق رجله للريح", "فلانة نؤوم الضحى", "بعيدة مهوى القرط", "فلان يشار إليه بالبنان"], "answer": 1, "exp": "«فلانة نؤوم الضحى» كناية عن صفة الرفاهية، بينما «أطلق رجله للريح» عن الهروب، و«بعيدة مهوى القرط» عن طول العنق، و«يشار إليه بالبنان» عن الشهرة."}, {"id": 47, "topic": "علم البيان: الاستعارة والكناية", "type": "tf", "q": "في جملة «انقضَّ الأسد على الأعداء» (المقصود الجندي) استعارة تصريحية، أما في «زأر الجندي في وجه الأعداء» فاستعارة مكنية.", "options": ["صح", "خطأ"], "answer": 0, "exp": "في الأولى صُرّح بالمشبه به (الأسد) فهي تصريحية، وفي الثانية حُذف المشبه به وأُبقيت صفته (الزئير) فهي مكنية."}, {"id": 48, "topic": "علم البيان: الاستعارة والكناية", "type": "tf", "q": "الاستعارة المكنية هي ما حُذف فيها المشبه وصُرّح بالمشبه به.", "options": ["صح", "خطأ"], "answer": 1, "exp": "هذا تعريف الاستعارة التصريحية؛ أما الاستعارة المكنية فيُحذف فيها المشبه به ويُبقى شيء من صفاته."}, {"id": 49, "topic": "علم البيان: الاستعارة والكناية", "type": "tf", "q": "عبارات «لغة الضاد» و«هادم اللذات» و«رفقاً بالقوارير» أمثلة على الكناية عن موصوف.", "options": ["صح", "خطأ"], "answer": 0, "exp": "«لغة الضاد» كناية عن اللغة العربية، و«هادم اللذات» عن الموت، و«القوارير» عن النساء، وكلها كنايات عن موصوف."}, {"id": 50, "topic": "علم البيان: الاستعارة والكناية", "type": "tf", "q": "عبارة «فلان يمشي على بيض» كناية عن الشهرة.", "options": ["صح", "خطأ"], "answer": 1, "exp": "«فلان يمشي على بيض» كناية عن صفة البطء، أما الكناية عن الشهرة فمثالها «فلان يشار إليه بالبنان»."}, {"id": 51, "topic": "علم البديع: المحسنات اللفظية والمعنوية", "type": "mcq", "q": "كيف نميّز بين المحسن اللفظي والمحسن المعنوي في علم البديع؟", "options": ["المحسن اللفظي لا يقع إلا في الشعر، والمعنوي لا يقع إلا في النثر", "المحسن المعنوي يختص بالألفاظ المتشابهة في الحروف فقط", "إذا غُيّر المحسن اللفظي بمرادفه زال حسنه، أما المعنوي فلا يتغير حسنه بتبديله بمرادفه", "المحسن اللفظي يعتمد على التضاد، والمعنوي يعتمد على القافية"], "answer": 2, "exp": "المحسن اللفظي يزول حسنه إذا بُدِّل بمرادفه (مثل تغيير الساعة بالقيامة)، أما المعنوي فيبقى حسنه إذا بُدِّل بمرادفه (مثل أضحكني وأبكاني بـ أسرّ وأحزن)."}, {"id": 52, "topic": "علم البديع: المحسنات اللفظية والمعنوية", "type": "mcq", "q": "ما المحسن البديعي في قوله صلى الله عليه وسلم: «اللَّهُمَّ أَعْطِ مُنْفِقاً خَلَفاً، وَأَعْطِ مُمْسِكاً تَلَفاً»؟", "options": ["التورية", "طباق السلب", "الجناس التام", "السجع"], "answer": 3, "exp": "السجع هو اتفاق نهاية جملتين أو أكثر في الحرف الأخير من الكلام المنثور، ومثاله «خلفاً» و«تلفاً»."}, {"id": 53, "topic": "علم البديع: المحسنات اللفظية والمعنوية", "type": "mcq", "q": "ما نوع الجناس ووجه الاختلاف في قولنا: «رحم الله امرأ أمسك ما بين فكيه، وأطلق ما بين كفيه»؟", "options": ["جناس ناقص بالاختلاف في ترتيب الحروف", "جناس ناقص بالاختلاف في عدد الحروف", "جناس ناقص بالاختلاف في ضبط الحروف", "جناس تام لتطابق اللفظين"], "answer": 0, "exp": "أورد المقرر «فكيه» و«كفيه» مثالاً على الجناس الناقص بالاختلاف في ترتيب الحروف."}, {"id": 54, "topic": "علم البديع: المحسنات اللفظية والمعنوية", "type": "mcq", "q": "ما نوع المحسن البديعي في قوله تعالى: ﴿قُلْ هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لاَ يَعْلَمُونَ﴾؟", "options": ["طباق إيجاب", "طباق سلب", "جناس ناقص", "تورية"], "answer": 1, "exp": "طباق السلب يكون عندما يكون أحد الطرفين مثبتاً والآخر منفياً مثل «يعلمون» و«لا يعلمون»."}, {"id": 55, "topic": "علم البديع: المحسنات اللفظية والمعنوية", "type": "mcq", "q": "ما المحسن البديعي في قوله تعالى: ﴿إِنَّ الأَبْرَارَ لَفِي نَعِيمٍ، وَإِنَّ الْفُجَّارَ لَفِي جَحِيمٍ﴾؟", "options": ["التورية", "الجناس التام", "المقابلة", "طباق السلب"], "answer": 2, "exp": "المقابلة هي الجمع بين معنيين أو أكثر في جملة ثم إيراد ضدهما في جملة أخرى على الترتيب (الأبرار/نعيم مقابل الفجار/جحيم)."}, {"id": 56, "topic": "علم البديع: المحسنات اللفظية والمعنوية", "type": "mcq", "q": "في قول حافظ إبراهيم مداعباً أحمد شوقي: «يقولونَ: إنَّ الشَّوقَ نارٌ ولوعةٌ / فما بالُ شوقي اليومَ أصبحَ باردا»، ما المحسن البديعي وما المعنى البعيد المراد؟", "options": ["جناس تام، والمراد شدة الشوق", "طباق إيجاب، والمراد المقارنة بين النار والبرد", "سجع، والمراد الحنين", "تورية في كلمة «شوقي»، والمعنى البعيد المراد هو الشاعر أحمد شوقي"], "answer": 3, "exp": "التورية في كلمة «شوقي» لها معنيان: قريب غير مراد وهو شدة الشوق، وبعيد خفي وهو المراد أي اسم الشاعر أحمد شوقي."}, {"id": 57, "topic": "علم البديع: المحسنات اللفظية والمعنوية", "type": "tf", "q": "القيمة الفنية للمحسنات اللفظية هي التأثير وإكساب النص نغمة مؤثرة، بينما تتمثل القيمة الفنية للمحسنات المعنوية في توضيح المعنى وتقويته والتأثير في الآخرين.", "options": ["صح", "خطأ"], "answer": 0, "exp": "هذا مطابق تماماً للقيمة الفنية المذكورة لكل من المحسنات اللفظية والمعنوية في المقرر."}, {"id": 58, "topic": "علم البديع: المحسنات اللفظية والمعنوية", "type": "tf", "q": "الجناس في قوله تعالى: ﴿وَهُمْ يَحْسَبُونَ أَنَّهُمْ يُحْسِنُونَ صُنْعًا﴾ هو جناس تام.", "options": ["صح", "خطأ"], "answer": 1, "exp": "الجناس بين «يحسبون» و«يحسنون» جناس ناقص لاختلافهما في نوع الحروف (الباء والنون)."}, {"id": 59, "topic": "علم البديع: المحسنات اللفظية والمعنوية", "type": "tf", "q": "قول أبي بكر الصديق رضي الله عنه في الهجرة «هادٍ يهديني» يُعدّ من أمثلة التورية؛ فالمعنى القريب هادي الطريق، والبعيد المراد هادي إلى دين الله.", "options": ["صح", "خطأ"], "answer": 0, "exp": "أورد المقرر هذه القصة مثالاً على التورية؛ إذ فهم السائل المعنى القريب (هادي الطريق) بينما أراد أبو بكر المعنى البعيد (الهادي إلى دين الله)."}, {"id": 60, "topic": "علم البديع: المحسنات اللفظية والمعنوية", "type": "tf", "q": "المقابلة هي الجمع بين كلمتين متضادتين فقط، بينما الطباق هو الجمع بين معنيين أو أكثر ثم إيراد ضدهما على الترتيب.", "options": ["صح", "خطأ"], "answer": 1, "exp": "العكس هو الصحيح؛ فالطباق جمع بين كلمتين متضادتين، أما المقابلة فهي طباق متعدد يجمع بين معنيين أو أكثر ثم يورد ضدهما على الترتيب."}]}, {"id": 2, "shortTitle": "الوحدة 2", "title": "في طبيعة الشعر وتذوقه", "subtitle": "مفهوم الشعر، قراءة النص الشعري، الشعر الغنائي، نونية ابن زيدون وأندلسية شوقي", "questions": [{"id": 1, "topic": "مفهوم الشعر وقيمته", "type": "mcq", "q": "حول أي معانٍ تتحرك الدلالة اللغوية لكلمة «شعر» في المعاجم العربية مثل «لسان العرب»؟", "options": ["العلم والدراية والفطنة", "الوزن والقافية والتقفية", "الغناء والطرب والإيقاع", "الخيال والمجاز والتصوير"], "answer": 0, "exp": "تتحرك الدلالة اللغوية لكلمة «شعر» حول معاني العلم والدراية والفطنة؛ ففي لسان العرب: شعر به علم، وسمي الشاعر شاعراً لفطنته."}, {"id": 2, "topic": "مفهوم الشعر وقيمته", "type": "mcq", "q": "من القائل في كتابه «الحيوان»: «إنما الشعر صناعة، وضرب من النسج، وجنس من التصوير»؟", "options": ["قدامة بن جعفر", "عمرو بن بحر الجاحظ", "ابن رشيق القيرواني", "حسان بن ثابت"], "answer": 1, "exp": "هذا هو تعريف عمرو بن بحر الجاحظ (ت. 255 هـ) في كتابه «الحيوان»، وقد رفع فيه من القيمة الفنية والجمالية للشعر."}, {"id": 3, "topic": "مفهوم الشعر وقيمته", "type": "mcq", "q": "ما العناصر الأربعة التي حصر فيها قدامة بن جعفر تعريف الشعر في كتابه «نقد الشعر»؟", "options": ["الشعور، والخيال، والموسيقى، واللغة", "الفكر، والصدق، والعاطفة، والوزن", "اللفظ، والوزن، والقافية، والمعنى", "الابتكار، والتصوير، والإيحاء، والنظم"], "answer": 2, "exp": "عرّف قدامة بن جعفر الشعر بأنه «قول موزون مقفّى، يدل على معنى»، فحدّد عناصره الأربعة في: اللفظ، والوزن، والقافية، والمعنى."}, {"id": 4, "topic": "مفهوم الشعر وقيمته", "type": "mcq", "q": "لماذا انتُقد تعريف قدامة بن جعفر للشعر مع الاستشهاد بـ«ألفية ابن مالك» في النحو؟", "options": ["لأن الألفية خلت من الوزن الشعري المنضبط", "لأن الألفية لم تلتزم بقافية محددة في أبياتها", "لأن الألفية لم تدل على معانٍ واضحة ومفهومة", "لأن الألفية تفتقد قيم التصوير والشعور والإيحاء رغم توافر الوزن والقافية والمعنى"], "answer": 3, "exp": "يركّز تعريف قدامة على الجانب الشكلي، وليس كل كلام موزون مقفى دال على معنى يُعدّ شعراً، مثل «ألفية ابن مالك» التي تفتقد التصوير والشعور والإيحاء."}, {"id": 5, "topic": "مفهوم الشعر وقيمته", "type": "mcq", "q": "على أي سمتين ركّز ابن رشيق القيرواني في كتابه «العمدة» عند تحديده لحقيقة الشاعر؟", "options": ["الشعور والابتكار في المعاني والألفاظ", "الالتزام بالبحور الخليلية والروي الواحد", "حفظ أشعار القدماء ومحاكاة أساليبهم", "الإكثار من المحسنات اللفظية والبديع"], "answer": 0, "exp": "ركّز ابن رشيق على الشعور والابتكار؛ فالشاعر يشعر بما لا يشعر به غيره، فإن لم يولّد معنى أو يستطرف لفظاً كان اسم الشاعر عليه مجازاً لا حقيقة."}, {"id": 6, "topic": "مفهوم الشعر وقيمته", "type": "mcq", "q": "ما المطلب الواحد الذي يراه عباس العقاد في «وحي الأربعين» جوهراً للشعر بدلاً من حصره في تعريف محدود؟", "options": ["النظم المحكم للمعاني العقلية", "التعبير الجميل عن الشعور الصادق", "الجمع بين الفصاحة ووفرة القوافي", "محاكاة الطبيعة وصفاً وتفصيلاً"], "answer": 1, "exp": "رأى العقاد أن حصر الشعر في تعريف محدود كحصر الحياة نفسها، وأن المطلب الواحد فيه هو «التعبير الجميل عن الشعور الصادق»."}, {"id": 7, "topic": "مفهوم الشعر وقيمته", "type": "mcq", "q": "في أي جناحين يرى الشاعر حسان بن ثابت أن الشعر ينحصر؟", "options": ["الوزن والقافية", "الخيال والموسيقى", "الفكر والصدق", "الغناء والمديح"], "answer": 2, "exp": "يرى حسان بن ثابت أن جناحي الشعر هما الفكر (الكيس أي العقل) والصدق، كما في قوله: «وإن أشعر بيت أنت قائله / بيت يقال إذا أنشدته: صدقا»."}, {"id": 8, "topic": "مفهوم الشعر وقيمته", "type": "tf", "q": "تعني كلمة «شاعر» عند اليونان القدماء «الصانع» أو «الماهر».", "options": ["صح", "خطأ"], "answer": 0, "exp": "العبارة صحيحة؛ فقد ورد في الوحدة أن كلمة شاعر عند اليونان القدماء تعني الصانع أو الماهر."}, {"id": 9, "topic": "مفهوم الشعر وقيمته", "type": "tf", "q": "قدم مرويات الشعر في التاريخ الإنساني يعني أنه أسبق من النثر في الوجود.", "options": ["صح", "خطأ"], "answer": 1, "exp": "العبارة خاطئة؛ إذ تؤكد الوحدة أن قدم مرويات الشعر لا يعني أنه أسبق من النثر في الوجود، بل كان أولى في نظر الأقدمين بالاحتفاء والرواية."}, {"id": 10, "topic": "مفهوم الشعر وقيمته", "type": "tf", "q": "روي عن عمر بن الخطاب رضي الله عنه قوله: «كان الشعر علم قوم، لم يكن لهم علم أصحّ منه».", "options": ["صح", "خطأ"], "answer": 0, "exp": "العبارة صحيحة؛ فقد أوردت الوحدة هذا الأثر عن عمر بن الخطاب رضي الله عنه دلالة على مكانة الشعر عند العرب."}, {"id": 11, "topic": "مفهوم الشعر وقيمته", "type": "tf", "q": "قائل البيت الشهير: «ألا يا طائرَ الفردوسِ إنّ الشعرَ وجدانُ» هو عباس محمود العقاد.", "options": ["صح", "خطأ"], "answer": 1, "exp": "العبارة خاطئة؛ فقائل هذا البيت هو الشاعر عبد الرحمن شكري (ت. 1958 م)، لا عباس العقاد."}, {"id": 12, "topic": "مفهوم الشعر وقيمته", "type": "tf", "q": "يجمع الشعر المطبوع الأصيل بين ميزتي الإمتاع والنفع، ويُعدّ وثيقة نفسية واجتماعية لأحوال الشعوب.", "options": ["صح", "خطأ"], "answer": 0, "exp": "العبارة صحيحة؛ فالشعر الأصيل يمتع فيطرب ويشجي، وينفع فيربي ويهذب، كما يوثق أحوال الشعوب وثقافتها وتاريخها."}, {"id": 13, "topic": "قراءة النص الشعري والتحليل اللغوي", "type": "mcq", "q": "ماذا يُقصد بـ«قراءة النص الشعري» في سياق هذه الوحدة؟", "options": ["نطق الأبيات نطقاً سليماً مضبوطاً بالشكل", "حفظ القصيدة واستظهار معاني مفرداتها المعجمية", "تقطيع الأبيات عروضياً لمعرفة بحرها فقط", "آلية خاصة لتفسير النص الأدبي أو تأويله أو تحليله"], "answer": 3, "exp": "يُقصد بالقراءة هنا آلية خاصة لتفسير النص الأدبي أو تأويله أو تحليله، وليس المعنى المتعارف عليه في مهارات التعلم."}, {"id": 14, "topic": "قراءة النص الشعري والتحليل اللغوي", "type": "mcq", "q": "ما الأسئلة الثلاثة الأساسية التي يواجه بها القارئ النص الشعري عند تحليله؟", "options": ["من القائل؟ ماذا قال؟ كيف قال؟", "متى قيل؟ أين قيل؟ لمن قيل؟", "ما البحر؟ ما القافية؟ ما الروي؟", "ما الغرض؟ ما العصر؟ ما المدرسة؟"], "answer": 0, "exp": "يقوم تحليل النص الشعري على ثلاثة أسئلة أساسية: من القائل؟ (حياة الشاعر وظرف القصيدة)، وماذا قال؟ (المعنى والرؤية)، وكيف قال؟ (أدوات الفن والتعبير)."}, {"id": 15, "topic": "قراءة النص الشعري والتحليل اللغوي", "type": "mcq", "q": "من الناقد الفرنسي صاحب المقولة «هذه الثمرة من تلك الشجرة» التي استُشهد بها عند سؤال «من القائل؟»؟", "options": ["سيسل دي لويس", "سنت بيف", "ليفي بروفنسال", "سوفوكليس"], "answer": 1, "exp": "الناقد الفرنسي «سنت بيف» هو صاحب المقولة الشهيرة «هذه الثمرة من تلك الشجرة»، في إشارة إلى صلة النص الأدبي بقائله."}, {"id": 16, "topic": "قراءة النص الشعري والتحليل اللغوي", "type": "mcq", "q": "ما الفرق الدلالي بين الجملة الاسمية والجملة الفعلية في التحليل اللغوي للنص الشعري؟", "options": ["الجملة الاسمية تفيد الحدوث والتجدد، والفعلية تفيد الثبوت والاستقرار", "كلتاهما تفيدان الثبوت والاستقرار دون فرق في الدلالة الزمنية", "الجملة الاسمية تفيد الثبوت والاستقرار، والفعلية تفيد التجدد والحدوث والاستمرارية", "الجملة الاسمية تختص بالإنشاء، والفعلية تختص بالخبر فقط"], "answer": 2, "exp": "الأسماء والصفات خالية من الزمن فتفيد الجملة الاسمية الثبوت والاستقرار، أما الأفعال فتتضمن الحدث والزمان فتفيد التجدد والحدوث والاستمرارية."}, {"id": 17, "topic": "قراءة النص الشعري والتحليل اللغوي", "type": "mcq", "q": "إلى أي معانٍ تتسع دلالة كلمة «فجر» في السياق الشعري مقارنة بدلالتها المعجمية القريبة؟", "options": ["تقتصر على الإشارة إلى بداية النهار فقط", "تدل على الغربة والوحشة والانكسار النفسي", "تدل على الهدوء والسكون والسكينة الليلية", "تتسع لتشمل الأمل والبشارة والحرية"], "answer": 3, "exp": "الدلالة المعجمية القريبة لكلمة «فجر» هي بداية النهار، لكنها في الشعر تتسع لتشمل دلالات إيحائية مثل الأمل والبشارة والحرية."}, {"id": 18, "topic": "قراءة النص الشعري والتحليل اللغوي", "type": "mcq", "q": "من أي كتاب استُخلصت مقاييس نقد الأسلوب ونقد المعنى الواردة في هذه الوحدة؟", "options": ["أسس النقد الأدبي عند العرب للدكتور أحمد أحمد بدوي", "الشعر العربي المعاصر للدكتور الطاهر أحمد مكي", "النقد الأدبي الحديث للدكتور محمد غنيمي هلال", "الفن ومذاهبه في الشعر العربي للدكتور شوقي ضيف"], "answer": 0, "exp": "استُخلصت مقاييس نقد الأسلوب ونقد المعنى في الوحدة من كتاب «أسس النقد الأدبي عند العرب» للدكتور أحمد أحمد بدوي."}, {"id": 19, "topic": "قراءة النص الشعري والتحليل اللغوي", "type": "tf", "q": "تؤيد الدلالة المعجمية لكلمة «نصّ» في لسان العرب (نصّ المتاع نصّاً: جعل بعضه على بعض) فكرة بنائية النص وترابطه.", "options": ["صح", "خطأ"], "answer": 0, "exp": "العبارة صحيحة؛ فالمعنى اللغوي يؤيد بنائية النص، ويعمل «حسن التأليف» على وحدته وترابطه."}, {"id": 20, "topic": "قراءة النص الشعري والتحليل اللغوي", "type": "tf", "q": "تتسم الألفاظ في المعجم بالتحول والحركة الدائمة، بينما تتسم التجربة الأدبية بالثبات المادي.", "options": ["صح", "خطأ"], "answer": 1, "exp": "العبارة خاطئة؛ فالعكس هو الصحيح، إذ إن الألفاظ شيء مادي ثابت في المعجم، بينما التجربة الأدبية متحولة ومتحركة."}, {"id": 21, "topic": "قراءة النص الشعري والتحليل اللغوي", "type": "tf", "q": "يُعدّ كسر النمط المعتاد في ترتيب الجملة وطريقة رصف الكلمات بالتقديم والتأخير والذكر والحذف من مفاتيح التحليل اللغوي للأدب.", "options": ["صح", "خطأ"], "answer": 0, "exp": "العبارة صحيحة؛ فقد أدرجت الوحدة ترتيب الجملة وكسر النمط، والتقديم والتأخير، والذكر والحذف ضمن مفاتيح التحليل اللغوي."}, {"id": 22, "topic": "قراءة النص الشعري والتحليل اللغوي", "type": "tf", "q": "تقتصر مقاييس نقد الأسلوب على فحص الصحة والخطأ والابتكار والتقليد والطرافة في المعاني.", "options": ["صح", "خطأ"], "answer": 1, "exp": "العبارة خاطئة؛ فهذه من مقاييس نقد المعنى، أما نقد الأسلوب فيتناول المفردات، والتراكيب، والعبارة الشعرية ككل."}, {"id": 23, "topic": "الموسيقى الشعرية والأوزان", "type": "mcq", "q": "كم عدد أوزان (بحور) الشعر العربي المشهورة كما ورد في الوحدة؟", "options": ["عشرة بحور", "ستة عشر بحراً", "اثنا عشر بحراً", "ثمانية عشر بحراً"], "answer": 1, "exp": "أوزان الشعر العربي المشهورة ستة عشر وزناً (بحراً)، ومن أكثرها شيوعاً الطويل والبسيط والكامل والوافر والخفيف وغيرها."}, {"id": 24, "topic": "الموسيقى الشعرية والأوزان", "type": "mcq", "q": "ما المقصود بـ«التفعيلة» في عروض الشعر العربي؟", "options": ["الحرف الأخير الذي تبنى عليه القصيدة العمودية", "مجموعة الأبيات التي تشترك في فكرة واحدة", "وحدة كلامية لها جرس موسيقي تتسم به", "التوافق الصوتي بين شطري البيت الأول"], "answer": 2, "exp": "التفعيلة هي وحدة كلامية لها جرس موسيقي تتسم به، ويتكون البحر من مجموعة من التفعيلات تتكرر بطريقة متساوية في كل بيت عمودي."}, {"id": 25, "topic": "الموسيقى الشعرية والأوزان", "type": "mcq", "q": "من أبرز رواد حركة الشعر الحر (شعر التفعيلة) التي ظهرت منذ الأربعينيات كما ذكرت الوحدة؟", "options": ["أحمد شوقي وحافظ إبراهيم وخليل مطران", "عباس العقاد وعبد الرحمن شكري وإبراهيم المازني", "المتنبي والبحتري وأبو تمام", "نازك الملائكة وبدر شاكر السياب وعلي أحمد باكثير"], "answer": 3, "exp": "رادت حركة الشعر الحر الشاعرة العراقية نازك الملائكة (ت. 2007م)، وبدر شاكر السياب (ت. 1964م)، وعلي أحمد باكثير (ت. 1969م)."}, {"id": 26, "topic": "الموسيقى الشعرية والأوزان", "type": "mcq", "q": "أي مما يلي يُعدّ من المظاهر الثلاثة للتجديد في الشعر الحر (شعر التفعيلة)؟", "options": ["التخلص من نظام الشطرين، وعدم تساوي الأسطر في عدد التفعيلات، والتخلص من وحدة القافية", "الاستغناء التام عن التفعيلات العروضية والاعتماد على السجع النثري", "التزام القافية الموحدة مع تغيير البحر في كل بيت من أبيات القصيدة", "الحفاظ على نظام الشطرين المتساويين مع إهمال حرف الروي"], "answer": 0, "exp": "تتمثل مظاهر الشعر الحر في التخلص من نظام الشطرين (البيت سطر واحد)، وعدم التقيد بتساوي الأسطر في عدد التفعيلات، والتخلص من وحدة القافية."}, {"id": 27, "topic": "الموسيقى الشعرية والأوزان", "type": "mcq", "q": "ما أهم حروف القافية في البيت الشعري؟", "options": ["حرف المد", "حرف الروي", "حرف النداء", "حرف الوصل"], "answer": 1, "exp": "القافية مجموعة من الأصوات أو الحروف تتكرر في آخر كل بيت، ومن أهم حروفها «حرف الروي»."}, {"id": 28, "topic": "الموسيقى الشعرية والأوزان", "type": "mcq", "q": "ما المصادر الثلاثة للموسيقى الداخلية في الشعر كما حددتها الوحدة؟", "options": ["البحر الشعري، والتفعيلة، وحرف الروي", "التصريع، والتقفية المزدوجة، والرجز", "حروف المد، والتنغيم، وتجانس المقاطع الصوتية", "الطباق، والمقابلة، والتورية"], "answer": 2, "exp": "تنشأ الموسيقى الداخلية من تجاور الكلمات على نحو مخصوص، ومن أبرز مصادرها: حروف المد (المدّات)، والتنغيم، وتجانس المقاطع الصوتية."}, {"id": 29, "topic": "الموسيقى الشعرية والأوزان", "type": "mcq", "q": "أي المجموعات الآتية تضم المحسنات البديعية المعنوية فقط كما وردت في الوحدة؟", "options": ["الجناس، والاقتباس، والتصريع", "الجناس، والطباق، والتصريع", "التصريع، والمقابلة، والاقتباس", "الطباق، والمقابلة، والتورية"], "answer": 3, "exp": "قسّمت الوحدة المحسنات البديعية الشائعة إلى لفظية (الجناس، الاقتباس، التصريع) ومعنوية (الطباق، المقابلة، التورية)."}, {"id": 30, "topic": "الموسيقى الشعرية والأوزان", "type": "tf", "q": "شاع استخدام القافية المستقلة لكل شطرين في الرجز والشعر التعليمي، ومن أمثلته نظم أبان بن عبد الحميد اللاحقي لكتاب «كليلة ودمنة».", "options": ["صح", "خطأ"], "answer": 0, "exp": "العبارة صحيحة؛ فهذا هو الشكل الثالث من أشكال القافية، وقد استُخدم في المزدوج والرجز والشعر التعليمي مثل نظم اللاحقي لكليلة ودمنة."}, {"id": 31, "topic": "الموسيقى الشعرية والأوزان", "type": "tf", "q": "تُعدّ الأوزان الشعرية والقوافي من عناصر الموسيقى الداخلية في القصيدة العربية.", "options": ["صح", "خطأ"], "answer": 1, "exp": "العبارة خاطئة؛ فالأوزان والقوافي تمثل الموسيقى الخارجية، أما الموسيقى الداخلية فتنشأ من تجاور الكلمات وحروف المد والتنغيم وتجانس المقاطع."}, {"id": 32, "topic": "الموسيقى الشعرية والأوزان", "type": "tf", "q": "يُبرز بيت المتنبي «الخيل والليل والبيداء تعرفني...» أثر تجانس المقاطع الصوتية (اللامات والسين والقاف) في توليد الموسيقى الداخلية.", "options": ["صح", "خطأ"], "answer": 0, "exp": "العبارة صحيحة؛ فقد استشهدت الوحدة ببيت المتنبي لتوضيح دور تجانس المقاطع الصوتية في إثراء الموسيقى الداخلية."}, {"id": 33, "topic": "الموسيقى الشعرية والأوزان", "type": "tf", "q": "يُصنّف الجناس والتصريع والاقتباس ضمن المحسنات البديعية المعنوية.", "options": ["صح", "خطأ"], "answer": 1, "exp": "العبارة خاطئة؛ فالجناس والاقتباس والتصريع من المحسنات البديعية اللفظية الشائعة، لا المعنوية."}, {"id": 34, "topic": "الصورة الشعرية والحقيقة", "type": "mcq", "q": "إلى أي حاسة تجنح الصورة الشعرية غالباً مقارنة باللغة والموسيقى اللتين تجنحان نحو حاسة السمع؟", "options": ["حاسة البصر", "حاسة الشم", "حاسة اللمس", "حاسة الذوق"], "answer": 0, "exp": "الأبعاد الفنية الثلاثة للشعر هي اللغة والموسيقى والصورة؛ فالأولان يجنحان نحو السمع، بينما تجنح الصورة غالباً نحو حاسة البصر."}, {"id": 35, "topic": "الصورة الشعرية والحقيقة", "type": "mcq", "q": "من صاحب تعريف الصورة الشعرية بأنها «رسم قوامه الكلمات المشحونة بالإحساس والعاطفة»؟", "options": ["سنت بيف", "سيسل دي لويس", "ليفي بروفنسال", "أحمد الشايب"], "answer": 1, "exp": "هذا هو تعريف الناقد «سيسل دي لويس» للصورة الشعرية كما ورد في الوحدة."}, {"id": 36, "topic": "الصورة الشعرية والحقيقة", "type": "mcq", "q": "بأبيات أي شاعر استشهدت الوحدة للتدليل على إمكان تحقق الصورة الشعرية بالتعبير الحقيقي القوي الخالي من المجاز؟", "options": ["طرفة بن العبد", "حسان بن ثابت", "ذو الرّمة", "هاشم الرفاعي"], "answer": 2, "exp": "استشهدت الوحدة بأبيات الشاعر الأموي «ذي الرمة» حين وقف على دار أحبته الخالية: «عشية مالي حيلة غير أنني...»، إذ خلت من المجاز وتحققت فيها الصورة بقوة التعبير الحقيقي والعاطفة."}, {"id": 37, "topic": "الصورة الشعرية والحقيقة", "type": "mcq", "q": "ما عناصر القص الشعري التي حضرت في أبيات ذي الرمة عند وقوفه على دار أحبته؟", "options": ["التشبيه البليغ والاستعارة المكنية والمجاز المرسل", "المعارضة والتصريع والجناس التام", "الغزل العذري والمديح السياسي والرثاء", "الزمان (عشية)، والمكان (الدار)، والحدث المتجدد بأفعال المضارعة، والشاعر، والغربان"], "answer": 3, "exp": "حضرت في أبيات ذي الرمة عناصر القص الشعري: الزمان (عشية)، والمكان (الدار)، والحدث المتجدد بأفعال المضارعة، والشاعر، والغربان."}, {"id": 38, "topic": "الصورة الشعرية والحقيقة", "type": "tf", "q": "الصور الحسية الشكلية التي تقف عند مجرد التشابه الحسي ليس لها كبير أثر في وجدان المتلقي.", "options": ["صح", "خطأ"], "answer": 0, "exp": "العبارة صحيحة؛ إذ تؤكد الوحدة أن الصور الحسية الشكلية التي تقتصر على مجرد التشابه الحسي لا تترك أثراً كبيراً في وجدان المتلقي."}, {"id": 39, "topic": "الصورة الشعرية والحقيقة", "type": "tf", "q": "لا تتحقق الصورة الشعرية إلا باستخدام التشبيه والاستعارة والمجاز، ولا يمكن أن تقوم على التعبير الحقيقي.", "options": ["صح", "خطأ"], "answer": 1, "exp": "العبارة خاطئة؛ فالصورة الشعرية قد تتحقق بالتعبير الحقيقي القوي والعاطفة الهادرة دون مجاز، كما في أبيات ذي الرمة."}, {"id": 40, "topic": "الشعر الغنائي وسماته", "type": "mcq", "q": "إلى كم قسمٍ ينقسم الشعر عند اليونان القدماء؟", "options": ["ثلاثة أقسام: القصصي (الملحمي)، والمسرحي (التمثيلي)، والغنائي", "قسمين فقط: الملحمي والتعليمي", "أربعة أقسام: الغزل، والرثاء، والفخر، والهجاء", "قسمين فقط: الشعر العمودي والشعر الحر"], "answer": 0, "exp": "ينقسم الشعر عند اليونان القدماء إلى ثلاثة أقسام: القصصي (الملحمي)، والمسرحي (التمثيلي)، والغنائي."}, {"id": 41, "topic": "الشعر الغنائي وسماته", "type": "mcq", "q": "إلى أي أصل تعود تسمية «الشعر الغنائي» عند الإغريق؟", "options": ["إلى اسم مسرح إغريقي قديم كانت تُنشد فيه القصائد", "إلى كلمة (LYRE) وهي آلة موسيقية تشبه العود أو القيثار", "إلى اسم شاعر يوناني ابتكر القصائد القصيرة", "إلى طقس ديني خاص بإنشاد الملاحم الطويلة"], "answer": 1, "exp": "تعود التسمية إلى اشتقاق لفظ الشعر الغنائي عند الإغريق من كلمة (LYRE)، وهي آلة موسيقية تشبه العود أو القيثار."}, {"id": 42, "topic": "الشعر الغنائي وسماته", "type": "mcq", "q": "أي مما يلي يُعدّ من أبرز سمات الشعر الغنائي كما ورد في الوحدة؟", "options": ["غلبة الطابع الموضوعي واختفاء صوت الشاعر تماماً", "الاعتماد على ضمير الغائب والسرد الملحمي الطويل", "غلبة الطابع الذاتي، وبروز معجم المشاعر، وكثرة الأساليب الإنشائية، والصور الموحية", "الاقتصار على موضوع الطبيعة دون غيره من الموضوعات"], "answer": 2, "exp": "يتميز الشعر الغنائي بغلبة الطابع الذاتي على الموضوعي، وبروز معجم المشاعر والأحاسيس، والاعتماد على ضمير المتكلم أو المخاطب، وكثرة الأساليب الإنشائية والصور الموحية."}, {"id": 43, "topic": "الشعر الغنائي وسماته", "type": "mcq", "q": "منذ متى بدأ الشعر العربي — وهو غنائي في جملته — رحلته وفقاً للنص المرجعي للدكتور الطاهر أحمد مكي؟", "options": ["منذ خمسمائة عام تقريباً", "منذ ألف عام تقريباً", "منذ مائتي عام تقريباً", "منذ ألف وخمسمائة عام تقريباً"], "answer": 3, "exp": "يشير د. الطاهر أحمد مكي في النص المرجعي إلى أن الشعر العربي، وهو غنائي في جملته، بدأ رحلته منذ ألف وخمسمائة عام تقريباً دون توقف."}, {"id": 44, "topic": "الشعر الغنائي وسماته", "type": "tf", "q": "ارتبط الشعر الغنائي منذ نشأته بأمرين هما: الغناء، والتعبير عن الذات والمشاعر الذاتية.", "options": ["صح", "خطأ"], "answer": 0, "exp": "العبارة صحيحة؛ فقد ارتبط الشعر الغنائي منذ نشأته بالغناء (موسيقى الألفاظ والألحان) وبالتعبير عن الذات ومشاعرها."}, {"id": 45, "topic": "الشعر الغنائي وسماته", "type": "tf", "q": "تُعدّ «الوجدانية» صفة شاملة لجميع قصائد الشعر الغنائي دون استثناء.", "options": ["صح", "خطأ"], "answer": 1, "exp": "العبارة خاطئة؛ فالوجدانية صفة لبعض الشعر الغنائي دون بعض، إذ تختص بالشعر الوجداني الخالص حين تكون الذات هي موضوع الشعر."}, {"id": 46, "topic": "الشعر الغنائي وسماته", "type": "tf", "q": "مع الرومانسية أصبحت القصيدة الغنائية أكثر استقلالاً وأوضح شخصية، وحلت محل المطولات القديمة أبيات قصيرة تعبر عن مشاعر اللحظة.", "options": ["صح", "خطأ"], "answer": 0, "exp": "العبارة صحيحة؛ وهذا ما ورد في النص المرجعي للدكتور الطاهر أحمد مكي حول تطور القصيدة الغنائية مع الرومانسية."}, {"id": 47, "topic": "الشعر الغنائي وسماته", "type": "tf", "q": "تُعدّ «الإلياذة» لهوميروس ومسرحية «أنتيجونا» لسوفوكليس من أبرز نماذج الشعر الغنائي عند اليونان.", "options": ["صح", "خطأ"], "answer": 1, "exp": "العبارة خاطئة؛ فالإلياذة والأوديسة من الشعر القصصي (الملحمي)، ومسرحية أنتيجونا من الشعر المسرحي (التمثيلي)."}, {"id": 48, "topic": "نونية ابن زيدون وأندلسية شوقي", "type": "mcq", "q": "بأي لقب عُرف ابن زيدون لبراعته في ابتكار المعاني والأسلوب والتصوير والجرس الموسيقي؟", "options": ["بحتري المغرب", "أمير شعراء الأندلس", "شاعر القصرين", "متنبي قرطبة"], "answer": 0, "exp": "شهد النقاد بالمستوى الفني الرفيع لشعر ابن زيدون وبراعته في المعاني والأسلوب والتصوير والموسيقى حتى سُمّي بـ«بحتري المغرب»."}, {"id": 49, "topic": "نونية ابن زيدون وأندلسية شوقي", "type": "mcq", "q": "كم يوماً قضى ابن زيدون في السجن بقرطبة بعد وشاية غريمه أبي عامر بن عبدوس قبل أن يهرب إلى إشبيلية؟", "options": ["مائة يوم", "خمسمائة يوم", "ثلاثمائة يوم", "ألف يوم"], "answer": 1, "exp": "أمر أبو الحزم جهور بحبس ابن زيدون بعد تهم ألصقها به خصمه أبو عامر بن عبدوس، فقضى في السجن خمسمائة يوم ثم هرب إلى إشبيلية ولحق بالمعتضد بن عباد."}, {"id": 50, "topic": "نونية ابن زيدون وأندلسية شوقي", "type": "mcq", "q": "كم يبلغ عدد أبيات القصيدة النونية كاملة في ديوان ابن زيدون المطبوع؟", "options": ["20 بيتاً", "35 بيتاً", "52 بيتاً", "70 بيتاً"], "answer": 2, "exp": "الأبيات المدروسة في الوحدة مختارة من القصيدة النونية الطويلة التي تبلغ عدتها 52 بيتاً في الديوان المطبوع."}, {"id": 51, "topic": "نونية ابن زيدون وأندلسية شوقي", "type": "mcq", "q": "من أي نافذتين أطلّت التجربة الوجدانية في نونية ابن زيدون؟", "options": ["نافذة الفخر السياسي ونافذة هجاء الخصوم", "نافذة وصف الطبيعة ونافذة الحكمة والزهد", "نافذة الرثاء ونافذة المديح الرسمي", "نافذة الآلام والأحزان ونافذة آمال اللقاء والوصال"], "answer": 3, "exp": "أطلّ هذا النص الوجداني من نافذتين: الأولى نافذة الآلام والأحزان بسبب الفراق والغربة، والثانية نافذة آمال اللقاء والوصال التي يذكيها الشوق والوفاء."}, {"id": 52, "topic": "نونية ابن زيدون وأندلسية شوقي", "type": "mcq", "q": "لماذا استند ابن زيدون إلى صيغة الجمع في الحديث عن نفسه في النونية («لا تحسبوا نأيكم عنا يغيرنا»)؟", "options": ["طلباً للاستئناس والحماية من وحشة الاغتراب والوحدة بالكثرة", "لأنه كان يتحدث باسم أهل قرطبة جميعاً لا عن نفسه", "لأن قواعد بحر البسيط لا تسمح بضمير المفرد المتكلم", "لإخفاء هويته عن حراس السجن في قرطبة"], "answer": 0, "exp": "يستند ابن زيدون إلى صيغة الجمع طلباً للاستئناس والحماية من وحشة الاغتراب والوحدة بالكثرة التي تدل عليها، كما أن الجمع أليق بمكانة المحبوبة المرموقة."}, {"id": 53, "topic": "نونية ابن زيدون وأندلسية شوقي", "type": "mcq", "q": "ما المقصود بـ«التشخيص» في البناء التصويري لنونية ابن زيدون؟", "options": ["تحويل المعنويات إلى محسوسات جامدة فقط", "نقل صفات الكائن الحي إلى غير الحي، سواء أكان مجرداً أم مادياً", "الجمع بين كلمتين متضادتين في المعنى داخل البيت الواحد", "الإشارة إلى المعنى من خلال مظاهر محسوسة على سبيل الحقيقة"], "answer": 1, "exp": "التشخيص وسيلة فنية تعتمد على نقل صفات الكائن الحي إلى غير الحي (مجرداً كالزمان أو مادياً كالبرق والنسيم)، أما تحويل المعنويات إلى محسوسات فهو التجسيد."}, {"id": 54, "topic": "نونية ابن زيدون وأندلسية شوقي", "type": "mcq", "q": "على أي بحر عروضي أقام ابن زيدون قصيدته النونية؟", "options": ["بحر الطويل", "بحر الكامل", "بحر البسيط", "بحر الوافر"], "answer": 2, "exp": "أقام ابن زيدون نونيته على «بحر البسيط» (مستفعلن فاعلن مستفعلن فاعلن)، وهو من البحور ذات المقاطع الطويلة التي تلائم امتداد حالته النفسية الحزينة."}, {"id": 55, "topic": "نونية ابن زيدون وأندلسية شوقي", "type": "mcq", "q": "ما التعريف الاصطلاحي للمعارضة الشعرية كما نقله الكتاب عن أحمد الشايب؟", "options": ["نقد قصيدة سابقة وتفنيد أفكارها بأسلوب نثري", "تضمين بيت واحد من قصيدة قديمة في نهاية قصيدة جديدة", "ترجمة قصيدة من لغة أجنبية إلى الشعر العربي الموزون", "أن يقول شاعر قصيدة على بحر قصيدة سابقة وقافيتها وموضوعها حريصاً على مجاراتها فنياً أو التفوق عليها"], "answer": 3, "exp": "المعارضة في الاصطلاح (عند أحمد الشايب) أن يعجب الشاعر بقصيدة سابقة فينظم قصيدة من بحرها وقافيتها وموضوعها، حريصاً على أن يلحق بدرجتها الفنية أو يفوقها."}, {"id": 56, "topic": "نونية ابن زيدون وأندلسية شوقي", "type": "tf", "q": "من أشهر الرسائل النثرية لابن زيدون «الرسالة الهزلية» و«الرسالة الجدية».", "options": ["صح", "خطأ"], "answer": 0, "exp": "العبارة صحيحة؛ فقد كان ابن زيدون شاعراً مجيداً وناثراً مقتدراً، ومن أشهر رسائله النثرية الرسالة الهزلية والرسالة الجدية."}, {"id": 57, "topic": "نونية ابن زيدون وأندلسية شوقي", "type": "tf", "q": "استهل ابن زيدون نونيته بصيغة الفعل المضارع للدلالة على استمرار علاقة الوصال مع ولادة بنت المستكفي.", "options": ["صح", "خطأ"], "answer": 1, "exp": "العبارة خاطئة؛ فقد استهلها بالفعل الماضي «أضحى»، وغلبت صيغة الماضي على النص تعبيراً عن الحسرة بعد تبدل العلاقة وانكسارها."}, {"id": 58, "topic": "نونية ابن زيدون وأندلسية شوقي", "type": "tf", "q": "استوحى ابن زيدون في قوله: «وإذ هصرنا فنون الوصل دانيةً قطافها» التعبير القرآني في سورة الحاقة: «في جنة عالية، قطوفها دانية».", "options": ["صح", "خطأ"], "answer": 0, "exp": "العبارة صحيحة؛ فقد استمدت هذه الصورة التجسيدية روعتها من استيحاء التعبير القرآني في سورة الحاقة (الآيتين 22–23)."}, {"id": 59, "topic": "نونية ابن زيدون وأندلسية شوقي", "type": "tf", "q": "يُقصد بالتصريع في مطلع نونية ابن زيدون (تدانينا – تجافينا) إعادة اللفظ بصورته الصوتية مع اختلاف الدلالة.", "options": ["صح", "خطأ"], "answer": 1, "exp": "العبارة خاطئة؛ فإعادة اللفظ بصورته الصوتية مع اختلاف الدلالة هو تعريف الجناس، أما التصريع فأن تكون قافية الشطر الأول هي نفس قافية الشطر الثاني من حيث الوزن الموسيقي."}, {"id": 60, "topic": "نونية ابن زيدون وأندلسية شوقي", "type": "tf", "q": "عارض أحمد شوقي نونية ابن زيدون في قصيدته «أندلسية» التي نظمها في منفاه بإسبانيا سنة 1915م دون أن يلتزم بوزنها وقافيتها.", "options": ["صح", "خطأ"], "answer": 1, "exp": "العبارة خاطئة؛ فقد سار أحمد شوقي في «أندلسية» على نهج قصيدة ابن زيدون وزناً وقافية، وسجّل فيها ذكرياته عن بلده مصر وحنينه إليها."}]}, {"id": 3, "shortTitle": "الوحدة 3", "title": "الكتابة الوظيفية", "subtitle": "شروط الكتابة، الرسائل، كلمات المناسبات، التلخيص، البطاقات، والمذكرات (دون ص 105–117)", "questions": [{"id": 1, "topic": "مقدمة وشروط الكتابة", "type": "mcq", "q": "ما أهم أصول الكتابة التي يؤكد المقرر أن من لا يمارسها لا يستطيع الكتابة؟", "options": ["القراءة", "حفظ المعاجم اللغوية", "نظم الشعر الفصيح", "الخطابة أمام الجمهور"], "answer": 0, "exp": "يؤكد المقرر أن القراءة هي أهم أصول الكتابة، فمن لا يقرأ لا يكتب لأن فاقد الشيء لا يعطيه."}, {"id": 2, "topic": "مقدمة وشروط الكتابة", "type": "mcq", "q": "من القائل: «كل من عرف النعمة في بيان اللسان كان بفضل النعمة في بيان القلم أعرف»؟", "options": ["ابن خلدون", "الجاحظ", "طه حسين", "ابن زيدون"], "answer": 1, "exp": "هذا القول مأثور عن الجاحظ في بيان فضل الكتابة وبيان القلم."}, {"id": 3, "topic": "مقدمة وشروط الكتابة", "type": "mcq", "q": "ما أسهل أنواع التمرين على الكتابة الذي يقترحه المقرر لتدريب الطالب؟", "options": ["تلخيص الكتب المطولة يومياً", "كتابة الرسائل الرسمية للمؤسسات", "كتابة ذكرياته وأحداثه اليومية والتعليق عليها", "تأليف كلمات المناسبات والاحتفالات"], "answer": 2, "exp": "أسهل أنواع التمرين على الكتابة أن يكتب الطالب ذكرياته، فيختار كل يوم أو يومين حدثاً مر معه ويسجله ويعلق عليه ببضعة أسطر."}, {"id": 4, "topic": "مقدمة وشروط الكتابة", "type": "mcq", "q": "أي مما يلي يُعد من شروط الكتابة المتعلقة بالمضمون دون الشكل؟", "options": ["مراعاة علامات الترقيم", "حسن الخط وانتظام السطور", "ترك الهوامش على جوانب الصفحة", "استيفاء عناصر الموضوع المطلوب"], "answer": 3, "exp": "استيفاء عناصر الموضوع المطلوب يدخل في مضمون الكتابة، والإخلال بواحد منها يؤدي إلى نقص في الموضوع."}, {"id": 5, "topic": "مقدمة وشروط الكتابة", "type": "mcq", "q": "ما مقدار الهوامش التي يُنصح بتركها من أعلى الصفحة وأسفلها وجانبيها عند مراعاة الناحية الشكلية للكتابة؟", "options": ["2 إلى 3 سم", "نصف سنتيمتر فقط", "5 إلى 6 سم", "لا يُشترط ترك هوامش"], "answer": 0, "exp": "من مراعاة الناحية الشكلية ترك هوامش بمقدار 2 إلى 3 سم من أعلى الصفحة وأسفلها وجانبيها."}, {"id": 6, "topic": "مقدمة وشروط الكتابة", "type": "mcq", "q": "بمَ تُميَّز الفقرة في بدايتها ونهايتها وفق ضوابط الناحية الشكلية في المقرر؟", "options": ["تبدأ بشرطة مائلة وتنتهي بفاصلة", "تبدأ بترك فراغ بقدر مسافة كلمة وتنتهي بنقطة", "تبدأ برقم تسلسلي وتنتهي بعلامة تعجب", "تبدأ من أول السطر مباشرة وتنتهي بفاصلة منقوطة"], "answer": 1, "exp": "تُميز الفقرة بترك فراغ بقدر مسافة كلمة في بداية السطر الأول منها وتنتهي بوضع نقطة."}, {"id": 7, "topic": "مقدمة وشروط الكتابة", "type": "tf", "q": "الكتابة صنعة يكتسبها طالبها بطول التمرس والمرانة وليست موهبة فطرية تقتصر على أناس دون آخرين.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح؛ فالمرء لا يُولد كاتباً، بل يكتسب الكتابة بالتدريب والتمرس والمرانة."}, {"id": 8, "topic": "مقدمة وشروط الكتابة", "type": "tf", "q": "الهدف الأساسي من دراسة الوحدة الثالثة هو صناعة الكاتب الأديب والشاعر المبدع.", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ؛ الهدف ليس صناعة الكاتب الأديب والشاعر المبدع، بل تمكين الطالب من التعبير الكتابي عن همومه وأفكاره بأسلوب سليم."}, {"id": 9, "topic": "مقدمة وشروط الكتابة", "type": "tf", "q": "تقتصر فائدة علامات الترقيم على الكاتب وحده دون أن يكون لها أثر في مساعدة القارئ على الفهم.", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ؛ علامات الترقيم تعين الكاتب على ترتيب كلامه، وتعين القارئ أيضاً على الفهم وتحديد مواضع الوقف والابتداء وتنويع النبرات الصوتية."}, {"id": 10, "topic": "مقدمة وشروط الكتابة", "type": "tf", "q": "الكتابة الوظيفية هي الكتابة التي تتصل بمطالب الحياة اليومية كتقديم طلب أو كتابة رسالة أو تلخيص مقال.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح؛ فالكتابة الوظيفية ترتبط بمطالب الحياة العملية كالرسائل والطلبات والتلخيص."}, {"id": 11, "topic": "الرسائل الرسمية والإخوانية", "type": "mcq", "q": "كيف يُخاطَب المرسل إليه في مقدمة الرسالة الرسمية (الديوانية)؟", "options": ["بأحب أسمائه وأرق عبارات المودة", "باسمه الأول المجرد دون ألقاب", "بصفته الوظيفية وعمله لا باسمه", "بذكر صلة القرابة أو الصداقة به"], "answer": 2, "exp": "في مقدمة الرسالة الرسمية يُخاطب المرسل إليه بصفته الوظيفية وعمله لا باسمه الشخصي."}, {"id": 12, "topic": "الرسائل الرسمية والإخوانية", "type": "mcq", "q": "ما الحرف الذي يغلب أن يرتبط به عرض الموضوع في الرسالة الرسمية بعد المقدمة ولفظ «وبعد»؟", "options": ["حرف الواو", "حرف ثم", "حرف الباء", "حرف الفاء"], "answer": 3, "exp": "في الرسالة الرسمية يغلب أن يرتبط عرض الموضوع بحرف الفاء بعد التحية المذيلة بلفظ «وبعد»."}, {"id": 13, "topic": "الرسائل الرسمية والإخوانية", "type": "mcq", "q": "أي مما يلي يُعد من الخصائص المميزة للرسائل الرسمية (الإدارية)؟", "options": ["اعتماد اللغة الموضوعية وتجنب العاطفة والخيال", "الإسهاب غير الممل في سرد التفاصيل", "تزيين الأسلوب بالصور الخيالية والشواهد الأدبية", "العفوية واعتماد اللغة الذاتية المعبرة عن المشاعر"], "answer": 0, "exp": "تعتمد الرسائل الرسمية اللغة الموضوعية وتتجنب اللغة الذاتية والعاطفية والجنوح إلى الخيال، مع الإيجاز غير المخل."}, {"id": 14, "topic": "الرسائل الرسمية والإخوانية", "type": "mcq", "q": "أي العناصر الآتية يدخل ضمن «متممات» الرسالة الرسمية التي قد ترد في بعض الرسائل دون بعض؟", "options": ["التحية المذيلة بلفظ «وبعد»", "المرفقات وتوجيه نسخ إلى جهات أخرى", "عرض الموضوع الرئيسي للرسالة", "توقيع المرسل وتاريخ التحرير"], "answer": 1, "exp": "تشمل المتممات في بعض الرسائل الرسمية عنوان المرسل ورقم هاتفه، والمرفقات، وتوجيه نسخ إلى عدة جهات."}, {"id": 15, "topic": "الرسائل الرسمية والإخوانية", "type": "mcq", "q": "بماذا تتصف الرسائل الإخوانية من حيث طول العبارة مقارنة بالرسائل الرسمية؟", "options": ["الإيجاز الشديد الذي لا يقبل التفصيل", "الاقتصار على المصطلحات الإدارية الدقيقة", "الإسهاب غير الممل", "الالتزام بصيغة واحدة جامدة لا تتغير"], "answer": 2, "exp": "من خصائص الرسائل الإخوانية الإسهاب غير الممل، على خلاف الرسائل الرسمية التي تقوم على الإيجاز غير المخل."}, {"id": 16, "topic": "الرسائل الرسمية والإخوانية", "type": "mcq", "q": "ما العنصر الذي يأتي عادة في الرسالة الإخوانية بعد المقدمة وقبل عرض الغرض الرئيسي؟", "options": ["ذكر المرفقات ونسخ الجهات المعنية", "توثيق البيانات والأرقام الرسمية", "توقيع المرسل وتاريخ التحرير", "السؤال عن صحة المرسل إليه وأحواله مع الدعاء له"], "answer": 3, "exp": "في الرسائل الإخوانية يأتي السؤال عن صحة المرسل إليه وأحواله مع الدعاء بعد المقدمة، ويفتتح غالباً بالفاء الرابطة."}, {"id": 17, "topic": "الرسائل الرسمية والإخوانية", "type": "mcq", "q": "أي من المواقف التالية ينتمي إلى الرسائل الإخوانية (الودية)؟", "options": ["التهنئة والتعزية وبث الأشواق بين الأصدقاء والأقارب", "طلب معادلة مقرر دراسي من إدارة الجامعة", "التقدم بطلب توظيف لمدير شركة خاصة", "مخاطبة جهة حكومية بشأن معاملة إدارية"], "answer": 0, "exp": "الرسائل الإخوانية نمط اجتماعي يتداوله الأصدقاء والأقارب في مناسبات كالتهنئة والتعزية والاعتذار والشكر وبث الأشواق."}, {"id": 18, "topic": "الرسائل الرسمية والإخوانية", "type": "tf", "q": "تُعرف الرسالة بأنها كلام مكتوب يتضمن غرضاً أو أكثر بين شخصين أو جهتين: مرسِل ومرسَل إليه.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح؛ هذا هو التعريف المعتمد للرسالة في الوحدة الثالثة."}, {"id": 19, "topic": "الرسائل الرسمية والإخوانية", "type": "tf", "q": "تُعد جميع مكونات الرسالة الإخوانية الخمسة ملزمة ولا يجوز أن تخلو رسالة إخوانية من أي منها.", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ؛ مكونات الرسالة الإخوانية ترد في الأعم الغالب وليست ملزمة، فقد تخلو رسالة من بعضها."}, {"id": 20, "topic": "الرسائل الرسمية والإخوانية", "type": "tf", "q": "تقتصر الرسائل الرسمية على المخاطبات بين الجهات الحكومية فقط، ولا تشمل الشركات الخاصة أو الأفراد.", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ؛ تشمل الرسائل الرسمية الدواوين والمؤسسات والشركات والهيئات الحكومية والخاصة، سواء فيما بينها أو من فرد من خارجها."}, {"id": 21, "topic": "الرسائل الرسمية والإخوانية", "type": "tf", "q": "يُراعى في خاتمة الرسالة الإخوانية توجيه السلام والتحية لأناس من جهة المرسل إليه، وتُختم بالشكر والدعاء.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح؛ تتضمن خاتمة الرسالة الإخوانية سلاماً وتحية لأناس من جهة المرسل إليه وتُختم بالشكر والدعاء."}, {"id": 22, "topic": "الرسائل الرسمية والإخوانية", "type": "tf", "q": "تتميز الرسائل الإخوانية بتنوع الأسلوب بتنوع مواقف التأثير والتأثر وتزيينه بالصور الخيالية والشواهد الأدبية.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح؛ من أبرز خصائص الرسائل الإخوانية تنويع الأسلوب وتزيينه بالصور الخيالية والشواهد الأدبية."}, {"id": 23, "topic": "الرسالة الرقمية (الإلكترونية)", "type": "mcq", "q": "في أي عام كانت بداية أول رسالة بريد رقمي تعتمد الفصل بين اسم المستخدم وعنوان الحاسوب بالرمز (@)؟", "options": ["1961", "1971", "1981", "1991"], "answer": 1, "exp": "ترجع بدايات أول رسالة تعتمد الرمز (@) للفصل بين اسم المستخدم وعنوان الحاسوب إلى سنة 1971."}, {"id": 24, "topic": "الرسالة الرقمية (الإلكترونية)", "type": "mcq", "q": "إلى من تُنسب أول رسالة بريد إلكتروني استخدمت الرمز (@) للفصل بين اسم المستخدم وعنوان الحاسوب؟", "options": ["بيل غيتس", "تيم بيرنرز لي", "راي توملنسون", "ستيف جوبز"], "answer": 2, "exp": "تُنسب تلك الرسالة الأولى سنة 1971 إلى راي توملنسون."}, {"id": 25, "topic": "الرسالة الرقمية (الإلكترونية)", "type": "mcq", "q": "أي مما يلي ليس من مزايا البريد الرقمي المذكورة في المقرر؟", "options": ["إرسال رسالة واحدة إلى العديد من المتلقين", "السرعة الفائقة في الإرسال والوصول في اللحظة نفسها", "إمكانية تضمين نص صوتي أو مرئي وصور وخرائط", "الاستغناء التام عن قواعد السلامة اللغوية والترقيم"], "answer": 3, "exp": "البريد الرقمي يتميز بالسرعة وتعدد المتلقين وتضمين الوسائط وسهولة الحفظ والتنظيم، لكنه لا يُغني عن سلامة اللغة وآداب الكتابة."}, {"id": 26, "topic": "الرسالة الرقمية (الإلكترونية)", "type": "mcq", "q": "لماذا ينصح المقرر بالابتعاد عن المراسلات الرقمية في أوقات الإجهاد أو الضغوط النفسية؟", "options": ["تجنباً لاستعمال ألفاظ أو عبارات لا تليق", "لأن سرعة الشابكة تقل في أوقات الإجهاد", "لأن الرسالة قد تُحذف تلقائياً من صندوق البريد", "لأن المتلقي لا يستطيع فتح الرسالة حينها"], "answer": 0, "exp": "من آداب البريد الرقمي تجنب المراسلات في أوقات الإجهاد أو الضغوط النفسية خشية استعمال ما لا يليق."}, {"id": 27, "topic": "الرسالة الرقمية (الإلكترونية)", "type": "mcq", "q": "ما القاعدة الصحيحة لاختيار عنوان الرسالة الرقمية وفق آداب البريد الإلكتروني؟", "options": ["ترك خانة العنوان فارغة لإثارة فضول القارئ", "اختيار عنوان دال على المضمون دون مبالغة تبعث القلق", "استخدام عبارات مبالغ فيها لضمان فتح الرسالة سريعاً", "كتابة نص الرسالة كاملاً داخل خانة العنوان"], "answer": 1, "exp": "من آداب البريد الرقمي اختيار العنوان الدال على المضمون وعدم المبالغة في عنوانات تبعث القلق."}, {"id": 28, "topic": "الرسالة الرقمية (الإلكترونية)", "type": "mcq", "q": "كيف كان التراسل الإلكتروني يتم في بداياته الأولى قبل ظهور صناديق بريد المستخدمين؟", "options": ["عبر إرسال رسائل ورقية مصورة فقط", "عبر تخزين الرسائل لمدة أسبوع قبل تسليمها", "كان آنياً يشبه الدردشة المباشرة", "كان يقتصر على الملفات الصوتية فقط"], "answer": 2, "exp": "في بدايات البريد الرقمي كان التراسل آنياً مثل الدردشة، ثم تطور لاحقاً لتُحفظ الرسائل في صناديق بريد المستخدمين."}, {"id": 29, "topic": "الرسالة الرقمية (الإلكترونية)", "type": "tf", "q": "يوجد مخترع واحد بعينه يُنسب إليه اختراع البريد الرقمي كاملاً في خطوة واحدة.", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ؛ لا يوجد مخترع بعينه يُنسب إليه البريد الرقمي لأنه تطور في خطوات عدة."}, {"id": 30, "topic": "الرسالة الرقمية (الإلكترونية)", "type": "tf", "q": "لا تختلف آداب البريد الرقمي في جوهرها عن آداب الخطاب الإسلامي عامة، لكنها تختص ببعض الآداب المناسبة لطبيعته.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح؛ آداب البريد الرقمي تتفق مع آداب الخطاب الإسلامي عامة وتختص بآداب مثل اختيار العنوان وقصر الرسالة وجودة التنسيق."}, {"id": 31, "topic": "الرسالة الرقمية (الإلكترونية)", "type": "tf", "q": "يُستحسن في الرسالة الرقمية إطالتها واستعمال الألفاظ الغريبة لإظهار تمكن الكاتب اللغوي.", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ؛ من آداب البريد الرقمي قصر الرسالة قدر المستطاع وسهولة اللغة وعدم استخدام ما لا يحسن المتلقي استيعابه."}, {"id": 32, "topic": "الرسالة الرقمية (الإلكترونية)", "type": "tf", "q": "من آداب البريد الرقمي سرعة الرد على الرسائل التي تتضمن أموراً عاجلة، والاهتمام بجودة التنسيق والتحرير.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح؛ فسرعة الرد على الأمور العاجلة وجودة التنسيق والتحرير من الآداب السبعة للبريد الرقمي في المقرر."}, {"id": 33, "topic": "كلمات المناسبات", "type": "mcq", "q": "بمَ يُستهلّ إلقاء كلمات المناسبات عادةً وفق الأركان المشتركة في المقرر؟", "options": ["بالثناء على من أسهم في إقامة الحفل", "بعرض موضوع المناسبة مباشرة دون مقدمات", "بسرد السيرة الذاتية للمتحدث", "بتوجيه التحية للحضور وتخصيص كبارهم كالقياديين بها"], "answer": 3, "exp": "الركن الأول في كلمات المناسبات هو الاستهلال بتوجيه التحية للحضور، ويُخص بها عادة كبارهم كالقياديين."}, {"id": 34, "topic": "كلمات المناسبات", "type": "mcq", "q": "ما الأسلوب الذي يحسن اعتماده في كلمات المناسبات تحقيقاً للإمتاع والتواصل مع السامعين؟", "options": ["المراوحة بين الأساليب الخبرية والإنشائية", "الاقتصار على الجمل الخبرية الطويلة فقط", "الاعتماد على المصطلحات الإدارية الجافة", "تجنب أي اقتباس شعري أو أدبي"], "answer": 0, "exp": "يحسن في كلمات المناسبات المراوحة بين الأساليب الخبرية والإنشائية تحقيقاً للإمتاع والتواصل."}, {"id": 35, "topic": "كلمات المناسبات", "type": "mcq", "q": "من الصحابي الجليل صاحب القول: «حدّث القوم ما حدجوك بأبصارهم، فإذا رأيت منهم فترةً فأمسك»؟", "options": ["أبو هريرة رضي الله عنه", "عبد الله بن مسعود رضي الله عنه", "عبد الله بن عباس رضي الله عنه", "أنس بن مالك رضي الله عنه"], "answer": 1, "exp": "القائل هو الصحابي الجليل عبد الله بن مسعود رضي الله عنه، وقد استشهد به المقرر في سياق توخي الإيجاز في كلمات المناسبات."}, {"id": 36, "topic": "كلمات المناسبات", "type": "mcq", "q": "ما معنى كلمة «حدجوك» في قول عبد الله بن مسعود رضي الله عنه؟", "options": ["انصرفوا عنك وأعرضوا", "قاطعوك بالأسئلة الكثيرة", "أحدّوا النظر إليك وأقبلوا عليك", "صفقوا لك تشجيعاً"], "answer": 2, "exp": "معنى «حدجوك بأبصارهم» أي أحدّوا النظر إليك وما داموا مقبلين عليك بانتباههم."}, {"id": 37, "topic": "كلمات المناسبات", "type": "mcq", "q": "بماذا تُختم كلمة المناسبة في العادة وفق الأركان الأربعة المشتركة؟", "options": ["بتوجيه التحية الأولى للحضور", "بطرح أسئلة اختبارية على السامعين", "بقراءة جدول أعمال الحفل القادم", "بالثناء على من أسهم في إقامة الحفل"], "answer": 3, "exp": "الركن الرابع في كلمات المناسبات هو الخاتمة بالثناء على من أسهم في إقامة الحفل."}, {"id": 38, "topic": "كلمات المناسبات", "type": "tf", "q": "يُتوخى في كلمات المناسبات الإيجاز لأن المستمع يداخله الملل إذا طالت الكلمة.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح؛ الإيجاز ضروري في كلمات المناسبات حتى لا يمل المستمعون."}, {"id": 39, "topic": "كلمات المناسبات", "type": "tf", "q": "يُمنع في كلمات المناسبات الاعتماد على الاقتباسات من القرآن الكريم أو الحديث الشريف أو الشعر.", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ؛ بل يحسن في كلمات المناسبات الاعتماد على الاقتباسات المناسبة للمقام كالآيات والأحاديث والحكم والأشعار."}, {"id": 40, "topic": "كلمات المناسبات", "type": "tf", "q": "من الأركان المشتركة في كلمات المناسبات الربط بين التحية والمناسبة قبل الدخول في موضوع الكلمة.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح؛ الأركان الأربعة هي: الاستهلال بالتحية، الربط بين التحية والمناسبة، موضوع الكلمة، والخاتمة بالثناء."}, {"id": 41, "topic": "كلمات المناسبات", "type": "tf", "q": "تُعد كلمات المناسبات فناً مكتوباً يُقرأ صامتاً فقط ولا يُلقى أمام جمهرة المحتفلين.", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ؛ كلمات المناسبات تُلقى في جمهرة المحتفلين في مناسبات مثل التكريم أو التخرج أو مطلع العام الدراسي."}, {"id": 42, "topic": "التلخيص ومراحله", "type": "mcq", "q": "ما المقصود بالتلخيص وفق تعريف المقرر؟", "options": ["استخلاص جوهر المعنى للفقرة أو الموضوع الكتابي بصورة عامة", "نسخ الفقرة الأولى والأخيرة من النص الأصلي حرفياً", "إعادة كتابة النص بنفس عدد كلماته مع تغيير بعض المترادفات", "شرح النص الأصلي وإضافة أمثلة وشواهد جديدة عليه"], "answer": 0, "exp": "التلخيص هو استخلاص جوهر المعنى للفقرة أو الموضوع الكتابي بصورة عامة."}, {"id": 43, "topic": "التلخيص ومراحله", "type": "mcq", "q": "ما الشرطان الأساسيان اللذان يجب توافرهما في عنوان كل فقرة عند تسجيل الأفكار الرئيسية في التلخيص؟", "options": ["السجع اللفظي والخيال الشعري", "الإحاطة الجوهرية بالمعنى والإيجاز الشديد", "استعمال ألفاظ النص حرفياً وتجاوز سطرين", "البدء بفعل أمر وختمه بعلامة استفهام"], "answer": 1, "exp": "يشترط في عنوان الفقرة عند التلخيص شرطان أساسيان: الإحاطة الجوهرية بالمعنى، والإيجاز الشديد."}, {"id": 44, "topic": "التلخيص ومراحله", "type": "mcq", "q": "ما المراحل الثلاث للتلخيص بالترتيب الصحيح كما وردت في المقرر؟", "options": ["صياغة التلخيص، ثم قراءة النص، ثم تسجيل العناوين", "تسجيل الأفكار الرئيسية، ثم قراءة النص، ثم صياغة التلخيص", "قراءة النص وفهمه، ثم تسجيل الأفكار الرئيسية، ثم صياغة التلخيص", "حفظ النص حرفياً، ثم حذف الجمل الطويلة، ثم وضع عنوان عام"], "answer": 2, "exp": "مراحل التلخيص الثلاث هي: (1) قراءة النص وفهمه، (2) تسجيل الأفكار الرئيسية، (3) صياغة التلخيص."}, {"id": 45, "topic": "التلخيص ومراحله", "type": "mcq", "q": "أي الأسئلة الأربعة الآتية يُقاس به فهم النص ووضعه في إطار عملية التواصل خلال المرحلة الأولى من التلخيص؟", "options": ["كم عدد صفحات النص وما حجم الخط المستخدم فيه؟", "هل يحتوي النص على صور ملونة وجداول إحصائية؟", "ما عدد الكلمات المكررة في كل فقرة من النص؟", "منِ الكاتب؟ وإلى من يتوجه؟ وما الموضوع؟ وما غاية النص؟"], "answer": 3, "exp": "يُقاس الفهم بالجواب عن أربعة أسئلة تضع النص في إطار التواصل: من الكاتب؟ إلى من يتوجه؟ ما الموضوع؟ وإلام يرمي/ما غاية النص؟"}, {"id": 46, "topic": "التلخيص ومراحله", "type": "mcq", "q": "ما النمطان اللذان تداخلا في النص التطبيقي للتلخيص «سيناريو شمسي لطاقة الغد»؟", "options": ["النمط الإبلاغي والنمط التفسيري", "النمط الوصفي والنمط الحواري", "النمط السردي والنمط الإيعازي", "النمط الخطابي والنمط الشعري"], "answer": 0, "exp": "تداخل في نص «سيناريو شمسي لطاقة الغد» النمط الإبلاغي (عرض أزمة الطاقة وحلها) والنمط التفسيري (ذكر سببين وراء الأزمة)."}, {"id": 47, "topic": "التلخيص ومراحله", "type": "mcq", "q": "ما دلالة أداة الربط «إذ إن» كما ورد تحليلها في النص التطبيقي «سيناريو شمسي لطاقة الغد»؟", "options": ["توكيد وقوع الحدث في الماضي البعيد", "تفسير الحل المقترح ودعمه", "المقارنة بين طاقتين متناقضتين", "الاستدراك ونفي الفكرة السابقة"], "answer": 1, "exp": "ورد في تحليل النص أن «إنّ» استُخدمت لتوكيد الحل، بينما استُخدمت «إذ إن» لتفسير الحل ودعمه."}, {"id": 48, "topic": "التلخيص ومراحله", "type": "tf", "q": "يجب على الملخِّص عند صياغة التلخيص أن يلتزم بألفاظ النص الأصلي ومبناه حرفياً دون تغيير.", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ؛ يجب عدم الوقوع في أسر ألفاظ النص الأصلية، لأن المراد الإحاطة بجوهر المعنى دون الالتزام بأصل المبنى."}, {"id": 49, "topic": "التلخيص ومراحله", "type": "tf", "q": "الأصل أن تشتمل كل فقرة على فكرة رئيسية واحدة، وإذا اشتملت على أكثر من فكرة جُعل لها أكثر من عنوان.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح؛ يُوضع عنوان لكل فقرة حسب فكرتها الرئيسية، وإذا تضمنت أكثر من فكرة رئيسية جُعل لها أكثر من عنوان."}, {"id": 50, "topic": "التلخيص ومراحله", "type": "tf", "q": "يعين التلخيص الطالب على فهم ما يدرسه والتعبير عنه بأوجز عبارة، ويوفر له دربة على الكتابة وتمرساً بأساليبها.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح؛ هذه من أبرز فوائد التلخيص للطالب كما بينها المقرر."}, {"id": 51, "topic": "التلخيص ومراحله", "type": "tf", "q": "تكفي قراءة النص مرة واحدة سريعة لتحقيق الفهم الكامل قبل البدء في التلخيص.", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ؛ تتطلب المرحلة الأولى قراءة النص مرة بعد مرة حتى يتحقق فهمه الدقيق."}, {"id": 52, "topic": "بطاقات الدعوة والمذكرات الشخصية", "type": "mcq", "q": "متى يُذكر عمل المرسل إليه بجانب اسمه في بطاقة الدعوة؟", "options": ["في بطاقات الدعوة العائلية فقط", "في جميع البطاقات دون استثناء", "إذا كانت البطاقة لدعوة رسمية", "لا يُذكر عمل المرسل إليه مطلقاً"], "answer": 2, "exp": "من الأمور الخمسة المتفق عليها في بطاقات الدعوة كتابة اسم المرسل إليه، وعمله إن كانت البطاقة لدعوة رسمية."}, {"id": 53, "topic": "بطاقات الدعوة والمذكرات الشخصية", "type": "mcq", "q": "ما الذي تشتمل عليه خاتمة بطاقة الدعوة في الغالب؟", "options": ["بيان سبب الاعتذار عن الحضور", "سرد تفاصيل برنامج الحفل كاملاً", "ذكر أسماء جميع المدعوين الآخرين", "الحث على إجابة الدعوة"], "answer": 3, "exp": "تشتمل خاتمة بطاقة الدعوة غالباً على الحث على إجابة الدعوة."}, {"id": 54, "topic": "بطاقات الدعوة والمذكرات الشخصية", "type": "mcq", "q": "ما الصورة التي يُكتب بها الاعتذار من عدم حضور دعوة رسمية وفق المقرر؟", "options": ["رسالة موجزة تبيّن سبب الاعتذار وتوجه الشكر للدعوة", "بطاقة دعوة مطبوعة مماثلة لبطاقة الدعوة الأصلية", "مذكرة شخصية مطولة تحكي ظروف اليوم كاملاً", "قصيدة شعرية تتضمن الاعتذار"], "answer": 0, "exp": "الاعتذار من عدم حضور الدعوة لا يحتاج إلى بطاقة، وإنما هو رسالة موجزة يُراعى فيها الإيجاز واسم المرسل إليه وعمله وسبب الاعتذار والشكر للدعوة."}, {"id": 55, "topic": "بطاقات الدعوة والمذكرات الشخصية", "type": "mcq", "q": "لماذا نصح بعض علماء النفس بكتابة المذكرات الشخصية؟", "options": ["لأنها تُغني عن تعلم قواعد النحو والإملاء", "لأنها علاج نفسي وتنفيس طبيعي وتفريغ لشحنات انفعالية مؤذية", "لأنها تقتصر على تدوين المواعيد الرسمية فقط", "لأنها تُعد شرطاً للقبول في الوظائف الإدارية"], "answer": 1, "exp": "عدّ بعض علماء النفس المذكرات الشخصية علاجاً نفسياً رائعاً للحزن والغضب والإحباط، وتنفيساً طبيعياً وتفريغاً لشحنات انفعالية مؤذية."}, {"id": 56, "topic": "بطاقات الدعوة والمذكرات الشخصية", "type": "mcq", "q": "ما الضابط الوحيد الذي يقيّد الكاتب عند التعبير الحر في المذكرات الشخصية وفق المقرر؟", "options": ["الالتزام بخمسة عناصر شكلية ثابتة", "تحديد الزمان والمكان بدقة في بداية كل فقرة", "سلامة اللغة", "عدم تجاوز عشرة أسطر في كل مذكرة"], "answer": 2, "exp": "يعبّر المرء في المذكرات الشخصية على نحو حر لا يقيّده ضابط سوى سلامة اللغة، ولا يؤثر فيه مؤثر سوى محاولة التحسين والتجويد."}, {"id": 57, "topic": "بطاقات الدعوة والمذكرات الشخصية", "type": "mcq", "q": "بمَ شبّه طه حسين الكُتّاب في نص المطالعة «من ذكريات الكُتّاب» من كتاب «الأيام»؟", "options": ["بالسوق المزدحم وقت الظهيرة", "بالسفينة المبحرة في عاصفة", "بالحديقة الهادئة عند الفجر", "بخلية النحل في حركته ونشاطه ودويه"], "answer": 3, "exp": "شبّه طه حسين الكُتّاب في تلك الساعة بخلية النحل؛ كله حركة ونشاط ودويّ يرتفع حتى يُسمع من بعيد."}, {"id": 58, "topic": "بطاقات الدعوة والمذكرات الشخصية", "type": "tf", "q": "تقتصر كتابة المذكرات الشخصية على مشاهير الناس وعظمائهم وأصحاب المناصب الرفيعة.", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ؛ لا تقتصر كتابة المذكرات على المشاهير والعظماء، بل هي حق لكل من أمسك بالقلم."}, {"id": 59, "topic": "بطاقات الدعوة والمذكرات الشخصية", "type": "tf", "q": "تُعد بطاقات الدعوة نوعاً من أنواع الرسائل، ويُتفق فيها على تحديد زمان الدعوة ومكانها بدقة.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح؛ بطاقات الدعوة نوع من الرسائل ومن أمورها الخمسة المتفق عليها تحديد زمان الدعوة ومكانها بدقة."}, {"id": 60, "topic": "بطاقات الدعوة والمذكرات الشخصية", "type": "tf", "q": "فرض المقرر عناصر وشروطاً هيكلية صارمة يجب الالتزام بها عند كتابة المذكرات الشخصية.", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ؛ لم يذكر المقرر لكتابة المذكرات عناصر أو شروطاً محددة، بل ترك الطالب يعبّر فيها على هواه مع تزويده بنماذج استرشادية."}]}, {"id": 4, "shortTitle": "الوحدة 4", "title": "الكتابة الأدبية", "subtitle": "المقالة، الخاطرة، القصة، فن المقامة، والأمثال العربية", "questions": [{"id": 1, "topic": "فن المقالة وبناؤها وأنواعها", "type": "mcq", "q": "متى ظهرت بذور فن المقالة في الأدب العربي القديم من خلال الرسائل الإخوانية والعلمية؟", "options": ["منذ القرن الثاني للهجرة", "منذ القرن الأول للهجرة", "منذ القرن الرابع للهجرة", "منذ القرن السادس عشر الميلادي"], "answer": 0, "exp": "ظهرت بذور المقالة في الأدب العربي منذ القرن الثاني للهجرة فيما كتبه العرب من رسائل إخوانية وعلمية."}, {"id": 2, "topic": "فن المقالة وبناؤها وأنواعها", "type": "mcq", "q": "أيٌّ من المؤلفات العربية القديمة الآتية تُعَدّ أشبه بالمقالة السياسية الحديثة؟", "options": ["رسالة عبدالحميد إلى الكتّاب", "رسالة الصحابة لابن المقفع", "كتاب البخلاء للجاحظ", "رسالة سهل بن هارون في مدح البخل"], "answer": 1, "exp": "تُعَدّ رسالة الصحابة لابن المقفع في الأدب العربي القديم أشبه بالمقالة السياسية الحديثة، بينما تشبه رسالة سهل بن هارون المقالة الفكاهية."}, {"id": 3, "topic": "فن المقالة وبناؤها وأنواعها", "type": "mcq", "q": "بمَ تميّز أسلوب طه حسين في كتابة المقالة الحديثة؟", "options": ["الأسلوب الخطابي وبراعة اختيار الألفاظ", "الأصالة والمرح في المعالجة", "الجمع بين موضوعية العلم وذاتية الفن", "التوازن الموسيقي وجزالة الألفاظ"], "answer": 2, "exp": "تميّز طه حسين في مقالاته بالجمع بين موضوعية العلم وذاتية الفن."}, {"id": 4, "topic": "فن المقالة وبناؤها وأنواعها", "type": "mcq", "q": "كم تبلغ نسبة «العرض» من المساحة الكلية في البناء المعماري للمقالة؟", "options": ["5% إلى 10%", "50% إلى 60%", "70% إلى 80%", "85% إلى 90%"], "answer": 3, "exp": "يمثّل العرض جسد الموضوع وعموده الفقري، ويشغل ما بين 85% و90% من المساحة الكلية للمقالة."}, {"id": 5, "topic": "فن المقالة وبناؤها وأنواعها", "type": "mcq", "q": "أيٌّ من الأنواع الآتية يندرج ضمن «المقالة الذاتية»؟", "options": ["المقالة التأملية", "مقالة النقد الفني", "المقالة الفلسفية", "المقالة التاريخية"], "answer": 0, "exp": "تشمل المقالة الذاتية: الأدبية، والنقد الاجتماعي، والوصفية، والتأملية؛ أما النقد الفني والفلسفية والتاريخية فمن المقالة الموضوعية."}, {"id": 6, "topic": "فن المقالة وبناؤها وأنواعها", "type": "mcq", "q": "مَن الكاتب الذي استشهد به المقرر نموذجاً لكتّاب المقالة الفلسفية الموضوعية؟", "options": ["د. أحمد زكي", "د. زكي نجيب محمود", "د. محمد الرميحي", "إبراهيم عبدالقادر المازني"], "answer": 1, "exp": "أشار المقرر إلى د. زكي نجيب محمود في المقالة الفلسفية، ود. أحمد زكي في العلمية، ود. محمد الرميحي في العلوم الاجتماعية والسياسية."}, {"id": 7, "topic": "فن المقالة وبناؤها وأنواعها", "type": "tf", "q": "ترعرعت المقالة الحديثة في أحضان الصحافة، وتُعَدّ فناً من فنون الاتصال الجماهيري.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح، فقد نشأت المقالة الحديثة وترعرعت في أحضان الصحافة وتُعرّف بأنها فن من فنون الاتصال الجماهيري."}, {"id": 8, "topic": "فن المقالة وبناؤها وأنواعها", "type": "tf", "q": "يُشترط في خاتمة المقالة أن تشغل ربع المساحة الكلية على الأقل لإبراز النتائج.", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ، إذ لا تزيد مساحة الخاتمة عن 5% إلى 10% من المساحة الكلية للمقالة."}, {"id": 9, "topic": "فن المقالة وبناؤها وأنواعها", "type": "tf", "q": "تُعَدّ رسائل أبي حيان التوحيدي في التراث العربي شديدة الشبه بالمقالات الموضوعية الحديثة.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح، فقد ذكر المقرر أن رسائل أبي حيان التوحيدي شديدة الشبه بالمقالات الموضوعية الحديثة."}, {"id": 10, "topic": "فن المقالة وبناؤها وأنواعها", "type": "tf", "q": "تميّزت مقالات مصطفى لطفي المنفلوطي بالأسلوب العلمي الرصين في تبسيط الحقائق العلمية.", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ، فالأسلوب العلمي الرصين في تبسيط الحقائق العلمية سمة يعقوب صروف، أما المنفلوطي فتميّز بالأسلوب الخطابي وبراعة اختيار الألفاظ."}, {"id": 11, "topic": "نموذجا المقالة: أحمد زكي والمازني", "type": "mcq", "q": "ما نوع المقالة التي يمثّلها نص «الجاذبية» للدكتور أحمد زكي؟", "options": ["مقالة ذاتية تأملية", "مقالة ذاتية وصفية", "مقالة موضوعية علمية", "مقالة نقد اجتماعي"], "answer": 2, "exp": "قدّم المقرر نص «الجاذبية» للدكتور أحمد زكي (مجلة العربي، العدد 190، سبتمبر 1974م) نموذجاً للمقالة الموضوعية العلمية."}, {"id": 12, "topic": "نموذجا المقالة: أحمد زكي والمازني", "type": "mcq", "q": "لماذا تتغير دلالة الميزان الزنبركي عند الانتقال من الصومال إلى القطب الشمالي وفق مقالة «الجاذبية»؟", "options": ["لأن كتلة المادة تزداد في المناطق الباردة", "لأن ضغط الهواء يختلف عند خط الاستواء", "لأن الزنبرك يتمدد بالحرارة وينكمش بالبرودة فقط", "لأن الجاذبية الأرضية غير ثابتة وتزيد بالاقتراب من مركز الأرض"], "answer": 3, "exp": "تتغير دلالة الميزان الزنبركي لأن الجاذبية غير ثابتة؛ فهي تزيد كلما اقتربنا من مركز الأرض وتقل كلما ابتعدنا عنه، بينما تبقى الكتلة ثابتة."}, {"id": 13, "topic": "نموذجا المقالة: أحمد زكي والمازني", "type": "mcq", "q": "مَن العالم الذي أثبت بتجارب برج بيزا المائل والأنبوب المفرغ من الهواء أن الأجسام الثقيلة والخفيفة تسقط معاً؟", "options": ["جاليليو", "نيوتن", "أرسطو", "بطليموس"], "answer": 0, "exp": "جاليليو (العالم الإيطالي في القرن السادس عشر) أسقط أشياء من برج بيزا المائل وأفرغ أنبوباً من الهواء وأثبت سقوط الثقيل والخفيف معاً."}, {"id": 14, "topic": "نموذجا المقالة: أحمد زكي والمازني", "type": "mcq", "q": "ما مقدار الزيادة في سرعة سقوط الأجسام كل ثانية (عجلة الجاذبية الأرضية) كما ورد في مقالة «الجاذبية»؟", "options": ["16 قدماً كل ثانية", "32 قدماً كل ثانية", "64 قدماً كل ثانية", "128 قدماً كل ثانية"], "answer": 1, "exp": "استدل جاليليو أن سرعة الجسم الساقط تزيد 32 قدماً في كل ثانية (فتبلغ 64 قدماً في ختام الثانية الثانية)، وتُسمّى هذه الزيادة عجلة الجاذبية الأرضية."}, {"id": 15, "topic": "نموذجا المقالة: أحمد زكي والمازني", "type": "mcq", "q": "ما المثل الإنجليزي الذي استشهد به المازني في الدرس الأول من مقالته «درسان من دروس الحياة»؟", "options": ["الوقت من ذهب", "العقل السليم في الجسم السليم", "عِشْ ودَعْ غيرك يَعِشْ", "الضربة التي لا تقتلك تقوّيك"], "answer": 2, "exp": "استشهد المازني بالمثل الإنجليزي «عِشْ ودَعْ غيرك يَعِشْ» ليؤكد أن الدنيا له ولغيره وأن الناس فيها شركاء متكافئون."}, {"id": 16, "topic": "نموذجا المقالة: أحمد زكي والمازني", "type": "mcq", "q": "ما أول عقبة يجب على الإنسان التغلب عليها ليتعوّد الابتسام في الشدائد وفق الدرس الثاني عند المازني؟", "options": ["الخوف من شماتة الأعداء", "نقص الزاد من العلم والمعرفة", "ضعف العقل الفطري أمام المصائب", "الاستحياء من الابتسام في موقف حزن"], "answer": 3, "exp": "يرى المازني أن الابتسام في الشدائد مغالبة للنفس، وأول ما يجب التغلب عليه هو الاستحياء من الابتسام في موقف حزن، ثم يصبح بالدربة والمرانة عادة."}, {"id": 17, "topic": "نموذجا المقالة: أحمد زكي والمازني", "type": "tf", "q": "تتغير دلالة الميزان ذي الكفتين إذا نُقل من الصومال إلى القطب الشمالي بسبب تغيّر الجاذبية.", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ، فالميزان ذو الكفتين لا تتغير دلالته بالانتقال من مكان إلى آخر لأن الجاذبية تؤثر في الكفتين معاً، بخلاف الميزان الزنبركي."}, {"id": 18, "topic": "نموذجا المقالة: أحمد زكي والمازني", "type": "tf", "q": "وسّع العالم الإنجليزي نيوتن في القرن السابع عشر نظرية الجاذبية لتعمّ أجرام الأرض والسماء.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح، فقد عمّم نيوتن قانون الجاذبية في القرن السابع عشر ليشمل أجرام الأرض والسماء، وبيّن أن قوة الجذب تزيد بزيادة الكتلة."}, {"id": 19, "topic": "نموذجا المقالة: أحمد زكي والمازني", "type": "tf", "q": "يرى المازني أن العقل الفطري وحده يكفي الإنسان لخوض جهاد الحياة دون حاجة إلى العلم والمعرفة.", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ، إذ يؤكد المازني أن الحياة جهاد بالعقول لا بالأنياب والمخالب، وأن العقل الفطري لا يكفي وحده بلا زاد من العلم والمعرفة."}, {"id": 20, "topic": "نموذجا المقالة: أحمد زكي والمازني", "type": "tf", "q": "ظلت أوروبا تؤمن بقول أرسطو إن الجسم الثقيل يصل إلى الأرض قبل الخفيف بضعة وعشرة قرون.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح، فقد آمنت أوروبا بقول «المعلم الأول» أرسطو بضعة وعشرة قرون حتى أثبت جاليليو خطأه بالتجربة."}, {"id": 21, "topic": "الخاطرة ونموذج الرافعي", "type": "mcq", "q": "ما المعنى اللغوي لكلمة «الخاطر» كما ورد في «لسان العرب» لابن منظور نقلاً عن ابن سيده؟", "options": ["الهاجس وما يخطر في القلب من تدبير أو أمر", "الحديث المسجوع الذي يُلقى في المجالس", "القول الموجز السائر بين الناس", "البحث العلمي المنظم حول قضية محددة"], "answer": 0, "exp": "ورد في لسان العرب لابن منظور (ونقل عن ابن سيده: الخاطر الهاجس) أن الخاطر هو ما يخطر في القلب من تدبير أو أمر."}, {"id": 22, "topic": "الخاطرة ونموذج الرافعي", "type": "mcq", "q": "إلى أيّ فن أدبي تقترب الخاطرة من حيث علوّ المشاعر وإيجاز اللغة وتكثيف الفكرة؟", "options": ["الرواية التاريخية", "القصيدة الغنائية", "المقامة الوعظية", "المقالة العلمية"], "answer": 1, "exp": "تقترب الخاطرة من القصيدة الغنائية لما تشترك معها فيه من علوّ المشاعر وإيجاز اللغة وتكثيف الفكرة."}, {"id": 23, "topic": "الخاطرة ونموذج الرافعي", "type": "mcq", "q": "أيٌّ مما يأتي يميّز الخاطرة عن المقالة من حيث البناء الفني؟", "options": ["التزامها الصارم بالمقدمة والعرض والخاتمة", "اعتمادها الكثيف على الشواهد والأدلة المنطقية", "عدم خضوعها لأيّ تقليد بنائي مسبق", "احتياجها الدائم إلى مساحة كتابية واسعة"], "answer": 2, "exp": "من الفروق الأساسية بين المقالة والخاطرة أن المقالة تلتزم المقدمة والعرض والخاتمة، أما الخاطرة فلا تخضع لأي تقليد بنائي."}, {"id": 24, "topic": "الخاطرة ونموذج الرافعي", "type": "mcq", "q": "لماذا لا تستند الخاطرة إلى الشواهد والتمثيل والتدليل بخلاف المقالة؟", "options": ["لأنها تُكتب بلغة علمية محضة", "لأن الصحف تمنع إيراد الشواهد في الأعمدة", "لأنها تخاطب العقل وحده دون العاطفة", "لأنها لا تقبل الأخذ والرد"], "answer": 3, "exp": "تستند المقالة إلى الشواهد والتمثيل والتدليل لإقناع القارئ، بينما لا تحتاج الخاطرة إليها لأنها انفعالية ذاتية لا تقبل الأخذ والرد."}, {"id": 25, "topic": "الخاطرة ونموذج الرافعي", "type": "mcq", "q": "من أيّ كتاب لمصطفى صادق الرافعي أُخذ نموذج الخواطر المرسلة «في الربيع الأزرق»؟", "options": ["وحي القلم", "تحت راية القرآن", "رسائل الأحزان", "حديث القمر"], "answer": 0, "exp": "نموذج الخاطرة «في الربيع الأزرق» (خواطر مرسلة للرافعي) مأخوذ من كتابه الشهير «وحي القلم»."}, {"id": 26, "topic": "الخاطرة ونموذج الرافعي", "type": "mcq", "q": "كيف صوّر الرافعي «الفجر» في خاطرته الخامسة عن جمال النفس ضمن نص «في الربيع الأزرق»؟", "options": ["قصراً واسعاً يضم الأهل", "معرض جواهر للحور العين", "جنة سابحة في الهواء", "مرآة تعكس أمواج البحر"], "answer": 2, "exp": "جعل الرافعي الدار الصغيرة قصراً، والليل معرض جواهر للحور العين، والفجر جنة سابحة في الهواء لمن جملت نفسه."}, {"id": 27, "topic": "الخاطرة ونموذج الرافعي", "type": "tf", "q": "تعلو العاطفة على الفكر في الخاطرة، بينما يعلو الفكر على العاطفة في المقالة.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح، فهذا أحد الفروق الثمانية بين الفنين؛ إذ تغلب العاطفة والانفعال في الخاطرة ويغلب الفكر والتأمل في المقالة."}, {"id": 28, "topic": "الخاطرة ونموذج الرافعي", "type": "tf", "q": "تهدف الخاطرة بأدائها الواعي إلى الإقناع أولاً، بينما تهدف المقالة إلى التأثير العاطفي فحسب.", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ، العكس هو الصحيح؛ فالمقالة أداء واعٍ يهدف إلى الإقناع أولاً، أما الخاطرة فأداء انفعالي يهدف إلى التأثير."}, {"id": 29, "topic": "الخاطرة ونموذج الرافعي", "type": "tf", "q": "تتطلب الخاطرة دائماً عنواناً مناسباً محدداً كما هو الحال في المقالة.", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ، فالمقالة تتطلب عنواناً مناسباً، أما الخاطرة فلا تتطلب ذلك دائماً."}, {"id": 30, "topic": "الخاطرة ونموذج الرافعي", "type": "tf", "q": "يتألف نص «في الربيع الأزرق» للرافعي من خمس خواطر مرسلة.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح، تضم «في الربيع الأزرق» خمس خواطر مرسلة للرافعي تدور حول البحر والسماء وجمال النفس."}, {"id": 31, "topic": "القصة وقصة «في محطة القطار»", "type": "mcq", "q": "أيّ طرائق كتابة القصة تُعَدّ الأكثر شيوعاً، وفيها يروي الكاتب الأحداث بضمير الغائب كأنه شاهد عليها؟", "options": ["طريقة السرد الذاتي", "طريقة السرد المباشر", "طريقة المذكرات والرسائل المتبادلة", "طريقة المونولوج الداخلي"], "answer": 1, "exp": "طريقة السرد المباشر هي الأكثر شيوعاً، وفيها يروي الكاتب الأحداث بضمير الغائب كأنه شاهد عليها."}, {"id": 32, "topic": "القصة وقصة «في محطة القطار»", "type": "mcq", "q": "ما الطريقة التي تبدأ فيها القصة من وسط الأحداث ثم تعود إلى بدايتها للتعليل والتسبيب ثم تستكمل حتى النهاية؟", "options": ["الطريقة التقليدية", "الطريقة العكسية", "الطريقة التحليلية المباشرة", "الطريقة الوسطية"], "answer": 3, "exp": "تبدأ الطريقة الوسطية من وسط الأحداث، ثم تعود إلى بدايتها للتعليل والتسبيب، ثم تستكملها حتى النهاية."}, {"id": 33, "topic": "القصة وقصة «في محطة القطار»", "type": "mcq", "q": "أيّ طرائق رسم الشخصيات تناسب قصص الوثائق والمذكرات والرسائل وقصص المونولوج الداخلي؟", "options": ["الطريقة التمثيلية غير المباشرة", "الطريقة التحليلية المباشرة", "طريقة السرد المباشر", "الطريقة التقليدية"], "answer": 0, "exp": "تتيح الطريقة التمثيلية غير المباشرة للشخصية التعبير عن نفسها بالأقوال والحوار والأفعال، وتناسب قصص الوثائق والمذكرات والرسائل والمونولوج الداخلي."}, {"id": 34, "topic": "القصة وقصة «في محطة القطار»", "type": "mcq", "q": "ما الفرق بين الشخصية «المسطّحة» والشخصية «النامية» من حيث التركيب؟", "options": ["المسطّحة رئيسة دائماً، والنامية ثانوية دائماً", "المسطّحة ثابتة تُبنى على فكرة واحدة، والنامية تتفاعل مع الأحداث وتتطور بتطورها", "المسطّحة تظهر في الرواية فقط، والنامية في القصة القصيرة فقط", "المسطّحة خيالية، والنامية تاريخية"], "answer": 1, "exp": "الشخصية المسطّحة تُبنى على فكرة واحدة وتبقى ثابتة الملامح والتصرفات، أما النامية فتتفاعل مع الأحداث وتتكشف ملامحها تدريجياً."}, {"id": 35, "topic": "القصة وقصة «في محطة القطار»", "type": "mcq", "q": "ما مضمون الورقة الصفراء الباهتة التي كان يقبض عليها «عصام» في قصة «في محطة القطار»؟", "options": ["تذكرة سفر قديمة إلى بلدة مجاورة", "رسالة وداع من زملائه في الجامعة", "كتاب تعيينه يوم السبت في المدرسة الإعدادية بالعاصمة", "شهادة تخرجه من الجامعة"], "answer": 2, "exp": "كانت الورقة الصفراء الباهتة كتاب تعيينه الذي نصّ على استلام وظيفته يوم السبت في المدرسة الإعدادية بالعاصمة، وقد عثر عليها مصادفة في حقيبته الجلدية القديمة."}, {"id": 36, "topic": "القصة وقصة «في محطة القطار»", "type": "mcq", "q": "ماذا رأى «عصام» في نهاية قصة «في محطة القطار» حين التفت إلى الزجاج العاكس لشباك التذاكر؟", "options": ["زملاءه في الجامعة يلوّحون له", "الرجل القروي يحمل سلة القش", "شاباً مسرعاً يحمل ورقة صفراء", "شيخاً محمولاً فوق الأعناق وقد تجمعت فوق جبينه حبات العرق"], "answer": 3, "exp": "في نهاية القصة، وبعد إصابته بألم في صدره وسقوطه، التفت عصام إلى الزجاج العاكس لشباك التذاكر فرأى شيخاً محمولاً فوق الأعناق وقد تجمعت فوق جبينه حبات العرق."}, {"id": 37, "topic": "القصة وقصة «في محطة القطار»", "type": "tf", "q": "يتقيد أسلوب المونولوج الداخلي في القصة بالتنظيم المنطقي الصارم للأفكار.", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ، إذ يترك المونولوج الداخلي الشخصية تعبّر عن مكنوناتها في تتابع عاطفي لا يتقيد بالتنظيم المنطقي."}, {"id": 38, "topic": "القصة وقصة «في محطة القطار»", "type": "tf", "q": "يرى بعض النقاد أن حجم «الأقصوصة» أقل من القصة القصيرة فلا تقع إلا في صفحتين أو ثلاث.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح، فبينما يطلق بعض النقاد اسم الأقصوصة على القصة القصيرة، يرى آخرون أن الأقصوصة أقل حجماً ولا تتجاوز صفحتين أو ثلاثاً."}, {"id": 39, "topic": "القصة وقصة «في محطة القطار»", "type": "tf", "q": "تهدف القصة التاريخية إلى العظة والاعتبار من خلال حكاية أحداث مرّت برؤية القاصّ وصنعته الفنية.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح، فقد نصّ المقرر على أن القصة التاريخية تحكي أحداثاً مرّت من خلال رؤية القاصّ وصنعته الفنية، وهدفها العظة والاعتبار."}, {"id": 40, "topic": "القصة وقصة «في محطة القطار»", "type": "tf", "q": "تقبّل عصام بسعادة وترحاب مناداة الرجل القروي له بعبارة «تقدم يا حاج».", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ، بل التفت عصام نحو الرجل القروي وقطّب جبينه مستنكراً ذاك اللقب."}, {"id": 41, "topic": "فن المقامة والمقامة البغدادية", "type": "mcq", "q": "مَن أول من أبدع فن المقامة في الأدب العربي؟", "options": ["بديع الزمان الهمذاني", "القاسم بن علي الحريري", "أبو حيان التوحيدي", "أبو هلال العسكري"], "answer": 0, "exp": "يُعَدّ بديع الزمان الهمذاني (أحمد بن الحسين، 358–398هـ) أول من أبدع فن المقامة، وتبعه الحريري الذي أحكم صياغتها وأوصلها إلى قمتها."}, {"id": 42, "topic": "فن المقامة والمقامة البغدادية", "type": "mcq", "q": "مَن الراوي ومَن البطل في مقامات بديع الزمان الهمذاني على الترتيب؟", "options": ["الحارث بن همام وأبو زيد السروجي", "أبو الفتح الإسكندري وعيسى بن هشام", "عيسى بن هشام وأبو الفتح الإسكندري", "أبو عبيد وعيسى بن هشام"], "answer": 2, "exp": "يسوق بديع الزمان الهمذاني مقاماته على لسان راوٍ واحد هو عيسى بن هشام، ويتخذ لها بطلاً واحداً هو أبو الفتح الإسكندري."}, {"id": 43, "topic": "فن المقامة والمقامة البغدادية", "type": "mcq", "q": "إلى أيّ شيء نُسبت «المقامة المَضيرية» في تسميتها عند الهمذاني؟", "options": ["إلى مدينة مشهورة في العراق", "إلى حيوان مفترس وصفه الهمذاني", "إلى موضوع الوعظ والزهد", "إلى أكلة «المَضيرة» وهي لحم يُطبخ باللبن الحامض"], "answer": 3, "exp": "سُمّيت المقامة المضيرية باسم الأكلة التي يلمّ بها أبو الفتح، والمضيرة لحم يُطبخ باللبن المضير أي الحامض، وهي خير مثال على روح الفكاهة في المقامات."}, {"id": 44, "topic": "فن المقامة والمقامة البغدادية", "type": "mcq", "q": "ما المقصود بـ «الآزاذ» الذي اشتهاه عيسى بن هشام في مطلع المقامة البغدادية؟", "options": ["نوع من الحلوى المحشوة باللوز", "نوع من التمر", "رغيف يُخبز وفوقه قطعة لحم", "ماء ممزوج بالثلج"], "answer": 1, "exp": "الآزاذ في المقامة البغدادية نوع من التمر، وقد اشتهاه عيسى بن هشام وهو ببغداد وليس معه عقد على نقد (أي معدم لا مال عنده)."}, {"id": 45, "topic": "فن المقامة والمقامة البغدادية", "type": "mcq", "q": "ماذا كنى السوادي بقوله عن أبيه في المقامة البغدادية: «قد نبت الربيع على دِمنته»؟", "options": ["عن موته منذ عهد بعيد", "عن ثرائه وكثرة أراضيه الزراعية", "عن سفره الطويل إلى خارج العراق", "عن شفائه من مرض عضال"], "answer": 0, "exp": "المراد بالدمنة القبر، والربيع النبات، وقد كنى السوادي بذلك عن موت أبيه منذ عهد بعيد."}, {"id": 46, "topic": "فن المقامة والمقامة البغدادية", "type": "mcq", "q": "بكم طالب الشواءُ السواديَّ في نهاية المقامة البغدادية بعد أن فرّ عيسى بن هشام؟", "options": ["بعشرة دراهم", "بثلاثين درهماً", "بخمسة دنانير", "بوزن عشرين درهماً"], "answer": 3, "exp": "أمسك الشواء بإزار السوادي ولكمه ولطمه قائلاً: «زِنْ يا أخا القحة عشرين»، أي أعطِ وزن عشرين درهماً."}, {"id": 47, "topic": "فن المقامة والمقامة البغدادية", "type": "tf", "q": "يرمي فن المقامة إلى تعليم الناشئة صيغ التعبير وتلقينهم أساليب البلاغة وتزويدهم بمكنوز اللغة.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح، فالعناية بالبلاغة وتعليم الناشئة صيغ التعبير ومفردات اللغة هي الهدف الأساسي من فن المقامة."}, {"id": 48, "topic": "فن المقامة والمقامة البغدادية", "type": "tf", "q": "استُمدّ مثال العناية الفائقة بوصف الخيل عند الهمذاني من «المقامة المضيرية».", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ، فوصف الخيل ورد مثالاً من «المقامة الحمدانية»، أما المقامة المضيرية فجاءت مثالاً لروح الفكاهة."}, {"id": 49, "topic": "فن المقامة والمقامة البغدادية", "type": "tf", "q": "كان اسم السوادي الحقيقي في المقامة البغدادية «أبا زيد» كما ناداه عيسى بن هشام.", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ، فقد صحّح السوادي لعيسى بن هشام قائلاً: «لست بأبي زيد ولكني أبو عبيد»."}, {"id": 50, "topic": "فن المقامة والمقامة البغدادية", "type": "tf", "q": "تذرّع عيسى بن هشام في المقامة البغدادية بالذهاب لإحضار سقّاء يأتي بماء مشعشع بالثلج ليفلت من دفع الحساب.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح، فقد احتال عيسى بن هشام على السوادي بذريعة إحضار ماء يُشعشع بالثلج، ثم جلس يراقبه من بعيد بحيث يراه ولا يراه السوادي."}, {"id": 51, "topic": "المثل ومجمع الأمثال والأمثال الشعرية", "type": "mcq", "q": "ماذا يُسمّى الموقف الأول أو الحالة الأولى التي قيل فيها المثل ابتداءً؟", "options": ["مضرب المثل", "مورد المثل", "شذرة المثل", "مولّد المثل"], "answer": 1, "exp": "تُسمّى الحالة الأولى التي قيل فيها المثل ابتداءً «مورد المثل»، بينما تُسمّى الحالات والمواقف المتجددة التي يُستعمل فيها «مضرب المثل»."}, {"id": 52, "topic": "المثل ومجمع الأمثال والأمثال الشعرية", "type": "mcq", "q": "كم عدد الأبواب التي يضمها كتاب «مجمع الأمثال» لأبي الفضل الميداني؟", "options": ["ثمانية وعشرون باباً", "تسعة وعشرون باباً", "ثلاثون باباً", "أربعون باباً"], "answer": 2, "exp": "يضم «مجمع الأمثال» ثلاثين باباً: 28 باباً على حروف المعجم، والباب 29 لأسماء أيام العرب، والباب 30 لنُبَذ من كلام النبي ﷺ وكلام صحابته."}, {"id": 53, "topic": "المثل ومجمع الأمثال والأمثال الشعرية", "type": "mcq", "q": "ما المقصود بـ «الأمثال المولّدة» التي ختم بها الميداني كل باب من الأبواب المعجمية في «مجمع الأمثال»؟", "options": ["الأمثال التي قيلت بعد عصر الاحتجاج اللغوي (بعد عام 150هـ)", "الأمثال التي وردت على وزن «أفعل من»", "الأمثال المأخوذة من الشعر الجاهلي وحده", "الأمثال المترجمة عن الأمم الأخرى"], "answer": 0, "exp": "الأمثال المولّدة هي التي قيلت بعد عصر الاحتجاج والاستشهاد اللغوي، أي بعد عام 150هـ."}, {"id": 54, "topic": "المثل ومجمع الأمثال والأمثال الشعرية", "type": "mcq", "q": "في أيّ موقف يُضرب المثل العربي: «كل الصيد في جوف الفَرا»؟", "options": ["للكريم يظلمه دنيء أو لئيم", "لمن حوى من كل علم وفن", "للشيء الفاسد من غير ما وجه", "لعدم خلو الجمال والكمال من علة"], "answer": 1, "exp": "الفَرا هو حمار الوحش، ويُضرب المثل «كل الصيد في جوف الفرا» لمن حوى من كل علم وفن."}, {"id": 55, "topic": "المثل ومجمع الأمثال والأمثال الشعرية", "type": "mcq", "q": "ما مضرب المثل العربي: «أحَشفاً وسوءَ كِيلة»؟", "options": ["للتحدي والمقارعة", "للأنفة وعزة النفس", "للشيء الفاسد من غير ما وجه", "للاحتيال في الوصول إلى غاية"], "answer": 2, "exp": "الحشَف هو أسوأ التمر، ويُضرب المثل «أحشفاً وسوء كيلة» للشيء الفاسد من غير ما وجه."}, {"id": 56, "topic": "المثل ومجمع الأمثال والأمثال الشعرية", "type": "mcq", "q": "مَن صاحب «قصيدة ذات الأمثال» التي بلغت نحواً من أربعمئة بيت في كل بيت منها مثل أو أكثر؟", "options": ["معن بن أوس", "الصمة بن عبدالله القشيري", "أبو هلال العسكري", "أبو العتاهية"], "answer": 3, "exp": "«قصيدة ذات الأمثال» للشاعر أبي العتاهية، وقد بلغت نحواً من أربعمئة بيت يضم كل بيت منها مثلاً أو أكثر."}, {"id": 57, "topic": "المثل ومجمع الأمثال والأمثال الشعرية", "type": "tf", "q": "يتغير لفظ المثل العربي بالتذكير والتأنيث تبعاً للمخاطَب في مضربه الجديد.", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ، إذ يحتفظ المثل بصيغته الأولى التي قيل بها في مورده مهما تغيرت الحالة في مضربه، مثل «الصيف ضيّعتِ اللبن» الذي يبقى على التأنيث ولو خوطب به المذكر."}, {"id": 58, "topic": "المثل ومجمع الأمثال والأمثال الشعرية", "type": "tf", "q": "يشتمل كتاب «مجمع الأمثال» للميداني على نحو ستة آلاف وثمانين مثلاً، وهو أوسع كتب الأمثال قاطبة.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح، يضم «مجمع الأمثال» نحو 6080 مثلاً، ويُعَدّ أوسع كتب الأمثال العربية قاطبة."}, {"id": 59, "topic": "المثل ومجمع الأمثال والأمثال الشعرية", "type": "tf", "q": "يُضرب المثل العربي «لو ذاتُ سوار لطمتني» للأنفة وعزة النفس.", "options": ["صح", "خطأ"], "answer": 1, "exp": "خطأ، بل يُضرب «لو ذات سوار لطمتني» للكريم يظلمه دنيء أو لئيم، أما مثل «لو كرهتني يدي ما صحبتني» فيُضرب للأنفة وعزة النفس."}, {"id": 60, "topic": "المثل ومجمع الأمثال والأمثال الشعرية", "type": "tf", "q": "معنى كلمة «استدّ» في بيت معن بن أوس «فلما استدّ ساعده رماني» هو استقام من السداد.", "options": ["صح", "خطأ"], "answer": 0, "exp": "صحيح، فقد نصّت حاشية المقرر على أن «استدّ» بمعنى استقام من السداد، ونُقل عن الأصمعي أن «اشتدّ» بالشين المعجمة ليس بشيء."}]}, {"id": 5, "shortTitle": "الوحدة 5", "title": "نصوص مختارة ومهارات لغوية", "subtitle": "مهارة القراءة، سورة الحجرات، نزار قباني، المتنبي، حافظ إبراهيم، ونصوص نثرية", "questions": [{"id": 1, "topic": "مهارة القراءة وقواعدها", "type": "mcq", "q": "ما القاعدة الأساسية الأولى في مهارة القراءة باللغة العربية؟", "options": ["لا تبدأ العربية بساكن، ولا تقف على متحرك", "تبدأ العربية بساكن، وتقف على متحرك", "تبدأ العربية بمتحرك، وتقف على متحرك", "تبدأ العربية بساكن، وتقف على ساكن"], "answer": 0, "exp": "تنص القاعدة الأولى في تمهيد مهارة القراءة على أن العربية لا تبدأ بساكن ولا تقف على متحرك."}, {"id": 2, "topic": "مهارة القراءة وقواعدها", "type": "mcq", "q": "كيف يُوقف على الكلمة المنتهية بتنوين النصب (على غير تاء مربوطة) مثل «غفوراً»؟", "options": ["يُوقف عليها بهاء ساكنة", "يُقلب التنوين ألفاً ساكنة", "يُحذف التنوين ويُوقف بالضمة", "يُثبت التنوين كما هو دون تغيير"], "answer": 1, "exp": "إذا انتهت الكلمة بتنوين النصب قُلب التنوين ألفاً ساكنة عند الوقف (غفوراً -> غفورا)، إلا إذا كان التنوين على تاء مربوطة فيُوقف عليها بهاء ساكنة."}, {"id": 3, "topic": "مهارة القراءة وقواعدها", "type": "mcq", "q": "كيف تُحرَّك همزة الوصل في الأفعال (الماضي والأمر) والمصدر عند الابتداء بها؟", "options": ["تُفتح دائماً في جميع الأفعال والمصادر", "تُكسر دائماً دون استثناء", "تُضم إذا كان أول متحرك بعدها مضموماً ضمة أصلية، وإلا فتُكسر", "تُضم إذا كان الحرف الأخير من الفعل مضموماً فقط"], "answer": 2, "exp": "تُحرَّك همزة الوصل في الأفعال والمصدر بالضم إذا كان أول متحرك بعدها مضموماً ضمة أصلية (اُدعُ، اُكتُب) وإلا فتُكسر، ولا يُعتد بالضمة العارضة مثل (اِمشُوا)."}, {"id": 4, "topic": "مهارة القراءة وقواعدها", "type": "mcq", "q": "ما الحكم عند التقاء ساكنين أولهما حرف علة مثل «في الجامعة» و«إلى البيت»؟", "options": ["يُحرَّك حرف العلة بالكسر", "يُحذف حرف العلة في النطق وفي الرسم معاً", "يُقلب حرف العلة همزة وصل", "يُحذف حرف العلة في النطق لا في الرسم"], "answer": 3, "exp": "إذا التقى ساكنان أولهما حرف علة حُذف حرف العلة في النطق لا في الرسم، مثل: في الجامعة (فِلْجامعة)، وإلى البيت (إلَلْبيت)."}, {"id": 5, "topic": "مهارة القراءة وقواعدها", "type": "mcq", "q": "أي العبارات الآتية تجمع الحروف القمرية التي تظهر معها لام التعريف ولا تُدغم؟", "options": ["ابغ حجك وخف عقيمه", "قطب جد وخف عقيمه", "يرملون وابغ حجك", "خص ضغط قظ"], "answer": 0, "exp": "الحروف القمرية مجموعة في عبارة (ابغ حجك وخف عقيمه)، وباقي الحروف شمسية تُدغم فيها لام التعريف."}, {"id": 6, "topic": "مهارة القراءة وقواعدها", "type": "tf", "q": "يُعد حرف الجيم من الحروف القمرية التي تظهر فيها لام التعريف ولا تُدغم، مثل: الْجامعة والْجبل.", "options": ["صح", "خطأ"], "answer": 0, "exp": "نبّه المقرر على أن الجيم حرف قمري لا تُدغم فيه اللام بل تظهر، ويخطئ كثيرون حين يجعلونه شمسياً."}, {"id": 7, "topic": "مهارة القراءة وقواعدها", "type": "tf", "q": "تُرقَّق لام لفظ الجلالة (الله) دائماً سواء سبقها فتح أم ضم أم كسر.", "options": ["صح", "خطأ"], "answer": 1, "exp": "تُرقَّق لام لفظ الجلالة إذا وقعت بعد كسر فقط (للهِ، بالله، بسمِ الله)، وإلا فهي مفخمة (وَالله، قالَ الله، أستغفرُ الله)."}, {"id": 8, "topic": "مهارة القراءة وقواعدها", "type": "tf", "q": "إذا وُصف العَلَم بكلمة (ابن) امتنع تنوينه، مثل: خالدُ بن الوليد.", "options": ["صح", "خطأ"], "answer": 0, "exp": "تنص القاعدة التاسعة في مهارة القراءة على أنه إذا وُصف العَلَم بكلمة (ابن) امتنع تنوينه، مثل: خالدُ بن الوليد، طلالُ بن عبد العزيز."}, {"id": 9, "topic": "سورة الحجرات وعلامات الإعراب الفرعية", "type": "mcq", "q": "ما معنى كلمة «لَعَنِتُّمْ» في قوله تعالى: ﴿لَوْ يُطِيعُكُمْ فِي كَثِيرٍ مِنَ الأَمْرِ لَعَنِتُّمْ﴾؟", "options": ["لسببتم وشتمتم", "لأثمتم وهلكتم", "لضللتم وتهتم", "لندمتم وحزنتم"], "answer": 1, "exp": "ورد في معاني المفردات للنص الأول أن معنى «لَعَنِتُّمْ» في سياق الآية هو: لأثمتم وهلكتم."}, {"id": 10, "topic": "سورة الحجرات وعلامات الإعراب الفرعية", "type": "mcq", "q": "ما معنى قوله تعالى «لاَ يَلِتْكُمْ» في ﴿وَإِنْ تُطِيعُوا اللَّهَ وَرَسُولَهُ لاَ يَلِتْكُمْ مِنْ أَعْمَالِكُمْ شَيْئًا﴾؟", "options": ["لا يزدكم", "لا يقبل منكم", "لا ينقصكم", "لا يؤخركم"], "answer": 2, "exp": "معنى «لا يَلِتْكُمْ» في سياق الآية هو: لا ينقصكم، وأصل الفعل (لات يليت) مثل باع يبيع."}, {"id": 11, "topic": "سورة الحجرات وعلامات الإعراب الفرعية", "type": "mcq", "q": "ما السبب الصرفي لحذف إحدى التاءين في أفعال مثل (تَنَابَزُوا، تَجَسَّسُوا، تَعَارَفُوا)؟", "options": ["لوقوعها في جواب الشرط", "لأنها أفعال جامدة لا تتصرف", "لأنها أفعال معتلة الآخر", "للتخفيف ودفع الثقل لاجتماع تاءين في صيغة (تتفعل)"], "answer": 3, "exp": "تمتاز العربية بطلب الخفة ودفع الثقل، فتُحذف تاء من صيغة (تتفعل) تخفيفاً لاجتماع تاءين، وأصلها: تتنابزوا، تتجسسوا، تتعارفوا."}, {"id": 12, "topic": "سورة الحجرات وعلامات الإعراب الفرعية", "type": "mcq", "q": "ما علامات إعراب الأسماء الخمسة (أب، أخ، حم، ذو، فو) بشروطها؟", "options": ["تُرفع بالواو، وتُنصب بالألف، وتُجر بالياء", "تُرفع بالألف، وتُنصب وتُجر بالياء", "تُرفع بالواو، وتُنصب وتُجر بالياء", "تُرفع بالضمة، وتُنصب بالفتحة، وتُجر بالكسرة"], "answer": 0, "exp": "تُرفع الأسماء الخمسة بالواو، وتُنصب بالألف، وتُجر بالياء، بشرط أن تكون مفردة ومضافة لغير ياء المتكلم."}, {"id": 13, "topic": "سورة الحجرات وعلامات الإعراب الفرعية", "type": "mcq", "q": "ما العلامة الفرعية لنصب جمع المؤنث السالم ولجر الممنوع من الصرف على الترتيب؟", "options": ["الفتحة لكل منهما", "الكسرة نيابة عن الفتحة لجمع المؤنث السالم، والفتحة نيابة عن الكسرة للممنوع من الصرف", "الياء لجمع المؤنث السالم، والكسرة للممنوع من الصرف", "الألف لجمع المؤنث السالم، والياء للممنوع من الصرف"], "answer": 1, "exp": "يُنصب جمع المؤنث السالم بالكسرة نيابة عن الفتحة (رأيت الطالباتِ)، ويُجر الممنوع من الصرف بالفتحة نيابة عن الكسرة (بأحسنَ منها)."}, {"id": 14, "topic": "سورة الحجرات وعلامات الإعراب الفرعية", "type": "tf", "q": "مبدأ التفاضل الوحيد بين الناس في ميزان الشرع وفق آيات سورة الحجرات هو النسب والقبيلة.", "options": ["صح", "خطأ"], "answer": 1, "exp": "قررت الآيات أن مبدأ التفاضل الوحيد في ميزان الشرع هو التقوى: ﴿إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ﴾."}, {"id": 15, "topic": "سورة الحجرات وعلامات الإعراب الفرعية", "type": "tf", "q": "معنى «بَغَتْ» في سورة الحجرات: اعتدت واستطالت وأبت الصلح، ومعنى «تَفِيءَ»: ترجع.", "options": ["صح", "خطأ"], "answer": 0, "exp": "ورد في معاني مفردات المقطع الثاني أن «بَغَتْ» تعني اعتدت واستطالت وأبت الصلح، و«تَفِيءَ» تعني ترجع."}, {"id": 16, "topic": "سورة الحجرات وعلامات الإعراب الفرعية", "type": "tf", "q": "الأفعال الخمسة تُرفع بالضمة الظاهرة، وتُنصب وتُجزم بحذف حرف العلة.", "options": ["صح", "خطأ"], "answer": 1, "exp": "الأفعال الخمسة تُرفع بثبوت النون (ترحمون)، وتُنصب وتُجزم بحذف النون (أن تصيبوا، لا تلمزوا)."}, {"id": 17, "topic": "سورة الحجرات وعلامات الإعراب الفرعية", "type": "tf", "q": "مكملات الجملة الفعلية كالمفعولات والحال والتمييز والمستثنى كلها من المنصوبات.", "options": ["صح", "خطأ"], "answer": 0, "exp": "أشار قسم الضبط بالحركات إلى أن مكملات الجملة الفعلية وهي المفعولات والحال والتمييز والمستثنى كلها من المنصوبات."}, {"id": 18, "topic": "في مدخل الحمراء (نزار قباني)", "type": "mcq", "q": "ما الاسم الذي حملته قصيدة «في مدخل الحمراء» في ديوان «الرسم بالكلمات» لنزار قباني سنة 1966م؟", "options": ["دمشق والأندلس", "قالت لي السمراء", "غرناطة", "جنات العريف"], "answer": 2, "exp": "القصيدة هي آخر قصائد ديوان «الرسم بالكلمات» الذي أصدره نزار قباني سنة 1966م، واسمها في الديوان «غرناطة»."}, {"id": 19, "topic": "في مدخل الحمراء (نزار قباني)", "type": "mcq", "q": "ما المقصود بكلمة «الكبّاد» في قول نزار قباني: «في الفُلِّ في الريحانِ في الكبّادِ»؟", "options": ["المعاناة والمشقة", "مكان للذكريات", "نوع من السقوف الأندلسية", "نبات عطري"], "answer": 3, "exp": "الكبّاد في معاني مفردات القصيدة هو نبات عطري."}, {"id": 20, "topic": "في مدخل الحمراء (نزار قباني)", "type": "mcq", "q": "لمَ كان استخدام الشاعر للفعل «ساءلتها» أفضل من «سألتها» في البيت الثالث؟", "options": ["لأن المساءلة فيها إطالة توحي بشدة الاهتمام بأمرها", "لأن الفعل «سألتها» غير فصيح في العربية", "لأن «ساءلتها» تفيد الاستفهام الإنكاري فقط", "لأنها تدل على الانصراف عنها وقطع الحوار"], "answer": 0, "exp": "ورد في التذوق الفني أن «ساءلتها» أفضل من «سألتها» لأن المساءلة فيها إطالة توحي بشدة الاهتمام بأمرها."}, {"id": 21, "topic": "في مدخل الحمراء (نزار قباني)", "type": "mcq", "q": "لماذا خالف نزار قباني قاعدة صدارة اسم الاستفهام في قوله: «ودمشقُ أين تكونُ؟»؟", "options": ["لعدم وجود صدارة لأسماء الاستفهام في الشعر", "عنايةً بدمشق وتقديماً لذكرها لغرض بلاغي", "لأن «أين» ليست من أسماء الاستفهام التي لها الصدارة", "لأن «دمشق» خبر مقدم وجوباً"], "answer": 1, "exp": "خالف الشاعر قاعدة وجوب تقديم اسم الاستفهام فقدّم ذكر دمشق على «أين» عنايةً بها."}, {"id": 22, "topic": "في مدخل الحمراء (نزار قباني)", "type": "mcq", "q": "متى يُعرب الاسم الممنوع من الصرف بالعلامة الأصلية وفق قواعد النحو في النص الثاني؟", "options": ["إذا جاء نكرة منوّنة", "إذا سبقه حرف نفي", "إذا عُرِّف بـ (أل) أو أُضيف", "إذا وقع مبتدأً مؤخراً فقط"], "answer": 2, "exp": "الاسم الممنوع من الصرف لا يُعرب بالعلامة الأصلية إلا إن عُرِّف بـ (أل) أو أُضيف."}, {"id": 23, "topic": "في مدخل الحمراء (نزار قباني)", "type": "tf", "q": "ذهب نزار قباني مع رفقائه إلى إسبانيا للترويح عن نفسه بعد فقد أحد أبنائه، وهناك زار قصر الحمراء والتقى فتاة إسبانية تعمل دليلاً للزائرين.", "options": ["صح", "خطأ"], "answer": 0, "exp": "هذه هي الظروف التي قال فيها نزار قباني القصيدة كما ورد في إضاءة النص الثاني."}, {"id": 24, "topic": "في مدخل الحمراء (نزار قباني)", "type": "tf", "q": "الأسماء المبنية لا محل لها من الإعراب أبداً لأن حركة بنائها ثابتة لا تتغير.", "options": ["صح", "خطأ"], "answer": 1, "exp": "للأسماء المبنية حركة بناء ثابتة لكن لها محلاً إعرابياً؛ فقد تكون في محل رفع مبتدأ أو في محل نصب اسم لحرف ناسخ وغيرها."}, {"id": 25, "topic": "في مدخل الحمراء (نزار قباني)", "type": "tf", "q": "الاسم النكرة لا يكتسب التعريف بالإضافة إلا إذا أُضيف إلى معرفة.", "options": ["صح", "خطأ"], "answer": 0, "exp": "وردت هذه الملاحظة النحوية نصاً في تدريبات النص الثاني، إلى جانب أن الاسم الموصول لا بد له من عائد."}, {"id": 26, "topic": "مدح وعتاب (المتنبي) ومكملات الجملة", "type": "mcq", "q": "مَن الشاعر الأمير الذي كان في طليعة حسّاد المتنبي في مجلس سيف الدولة ونصحه بتوزيع مئتي دينار على عشرين شاعراً؟", "options": ["البحتري", "أبو تمام", "الشريف الرضي", "أبو فراس الحمداني"], "answer": 3, "exp": "في مناسبة القصيدة أن الأمير أبا فراس الحمداني كان في طليعة الحسّاد ونصح ابن عمه سيف الدولة بتوزيع مئتي دينار على عشرين شاعراً."}, {"id": 27, "topic": "مدح وعتاب (المتنبي) ومكملات الجملة", "type": "mcq", "q": "ما معنى كلمتي «الشَّبِم» و«مِقَة» في قصيدة المتنبي «مدح وعتاب»؟", "options": ["الشبم: البارد، ومقة: الود والحب", "الشبم: الحزين، ومقة: الكذب والافتراء", "الشبم: الممتلئ، ومقة: العزة والكبرياء", "الشبم: القاسي، ومقة: العتاب الشديد"], "answer": 0, "exp": "في معاني مفردات النص الثالث: الشبم تعني البارد، ومِقَة تعني الود والحب."}, {"id": 28, "topic": "مدح وعتاب (المتنبي) ومكملات الجملة", "type": "mcq", "q": "ما المراد بكلمة «زِعْنِفَة» في قول المتنبي: «بأيِّ لفظٍ تقولُ الشعرَ زِعْنِفَةٌ»؟", "options": ["الفرسان الشجعان", "اللئام الخساس من الشعراء", "النقاد الماهرون", "رواة الشعر القديم"], "answer": 1, "exp": "المقصود بـ «زعنفة» في سياق القصيدة هو اللئام الخساس من الشعراء، بينما «البُهَم» هم الفرسان الشجعان."}, {"id": 29, "topic": "مدح وعتاب (المتنبي) ومكملات الجملة", "type": "mcq", "q": "ما دلالة التشديد في «أُكتِّم» مقارنة بـ «أكتم»، وما نوع الهاء في «قلباه»؟", "options": ["للتقليل، والهاء ضمير غائب", "للتعدية، والهاء للتأنيث", "للمبالغة (زيادة المبنى دليل زيادة المعنى)، والهاء للسكت", "للمشاركة، والهاء أصلية في الكلمة"], "answer": 2, "exp": "«أكتّم» فيها مبالغة من الكتمان لأن زيادة المبنى دليل زيادة المعنى، والهاء في «قلباه» هي هاء السكت."}, {"id": 30, "topic": "مدح وعتاب (المتنبي) ومكملات الجملة", "type": "mcq", "q": "لماذا كُتبت الألف في «بَرى» مقصورة وفي «دنيا» طويلة وفق قسم الإملاء في النص الثالث؟", "options": ["لأن «برى» رباعية و«دنيا» ثلاثية أصلها واو", "لأن «برى» اسم و«دنيا» فعل", "لأن كليهما مبني على السكون", "لأن ألف «برى» ثالثة وأصلها ياء، وألف «دنيا» رابعة سُبقت بياء"], "answer": 3, "exp": "تُكتب «برى» بالألف المقصورة لأنها ثالثة وأصلها ياء، وتُكتب «دنيا» بألف طويلة لأنها رابعة وسُبقت بياء."}, {"id": 31, "topic": "مدح وعتاب (المتنبي) ومكملات الجملة", "type": "mcq", "q": "أي العبارات الآتية تُعد الصواب اللغوي وفق قسم الأخطاء الشائعة في النص الثالث؟", "options": ["نَفِدَت الكمية، والكمية متوافرة، وفلانٌ مُدان", "نَفَذَت الكمية، والكمية متوفرة، وفلان مديون", "نَفَذَت الكمية، والكمية متوافرة، وفلان مديون", "نَفِدَت الكمية، والكمية متوفرة، وفلان مديون"], "answer": 0, "exp": "الصواب اللغوي الوارد في النص الثالث: نَفِدَت الكمية (لا نفذت)، والكمية متوافرة (لا متوفرة)، وفلانٌ مُدان (لا مديون)."}, {"id": 32, "topic": "مدح وعتاب (المتنبي) ومكملات الجملة", "type": "tf", "q": "يُستخرج معنى كلمة (انثنى) من معجم مختار الصحاح في مادة (نثي).", "options": ["صح", "خطأ"], "answer": 1, "exp": "يُستخرج معنى (انثنى) من مختار الصحاح في مادة (ثني) باب الثاء مع مراعاة ترتيب النون ثم الياء."}, {"id": 33, "topic": "مدح وعتاب (المتنبي) ومكملات الجملة", "type": "tf", "q": "المراد بـ «شواردها» في بيت المتنبي «أنام ملء جفوني عن شواردها»: جمع شرود، وهي القافية السائرة في البلاد.", "options": ["صح", "خطأ"], "answer": 0, "exp": "فسّر المقرر «شواردها» بأنها جمع شَرود وهي القافية السائرة في البلاد تشرد كما يشرد البعير."}, {"id": 34, "topic": "مدح وعتاب (المتنبي) ومكملات الجملة", "type": "tf", "q": "تُكتب الهمزة المتطرفة في كلمة «بيداء» على السطر لأن ما قبلها مفتوح.", "options": ["صح", "خطأ"], "answer": 1, "exp": "تُكتب الهمزة المتطرفة في «بيداء» على السطر لأن ما قبلها ساكن (ألف المد الساكنة)."}, {"id": 35, "topic": "العربية تنعى حظها (حافظ إبراهيم) وإعراب المضارع", "type": "mcq", "q": "ما معنى كلمتي «الحصاة» و«الأساة» في قصيدة حافظ إبراهيم «العربية تنعى حظها بين أهلها»؟", "options": ["الحصاة: كبار الرمل، والأساة: القدوة الحسنة", "الحصاة: الرأي والعقل، والأساة: جمع الآسي وهو الطبيب", "الحصاة: التعداد السكاني، والأساة: الحزن الشديد", "الحصاة: القوة البدنية، والأساة: الشعراء الكبار"], "answer": 1, "exp": "الحصاة في سياق القصيدة تعني الرأي والعقل، والأساة جمع الآسي وهو الطبيب."}, {"id": 36, "topic": "العربية تنعى حظها (حافظ إبراهيم) وإعراب المضارع", "type": "mcq", "q": "ما نوع الصورة البلاغية في قول حافظ إبراهيم «لعرائسي» وقوله «أنا البحر» على الترتيب؟", "options": ["تشبيه بليغ، واستعارة مكنية", "استعارة مكنية، وطباق", "استعارة تصريحية، وتشبيه بليغ", "كناية، واستعارة تصريحية"], "answer": 2, "exp": "في «لعرائسي» استعارة تصريحية حيث شبّه كلمات العربية بالعرائس وصرّح بالمشبه به، وفي «أنا البحر» تشبيه بليغ."}, {"id": 37, "topic": "العربية تنعى حظها (حافظ إبراهيم) وإعراب المضارع", "type": "mcq", "q": "ما علامة نصب الفعل المضارع المعتل الآخر بالألف مثل «أن يسعى»، والمعتل بالواو أو الياء مثل «أن تدعوَ، أن تجريَ»؟", "options": ["الفتحة الظاهرة للجميع", "الفتحة المقدرة للجميع", "حذف حرف العلة للجميع", "الفتحة المقدرة للمعتل بالألف، والفتحة الظاهرة للمعتل بالواو أو الياء"], "answer": 3, "exp": "يُنصب المضارع المعتل بالواو أو الياء بالفتحة الظاهرة (أن تدعوَ، أن تجريَ)، أما المعتل بالألف فيُنصب بالفتحة المقدرة (أن يسعى)."}, {"id": 38, "topic": "العربية تنعى حظها (حافظ إبراهيم) وإعراب المضارع", "type": "mcq", "q": "ما المادة المعجمية التي يُبحث فيها عن معنيي كلمتي (مخترعات) و(قيامة)؟", "options": ["(خرع) و(قوم)", "(ختر) و(قيم)", "(ترع) و(قام)", "(خرع) و(قيا)"], "answer": 0, "exp": "نبحث عن (مخترعات) في مادة (خرع) باب الخاء، وعن (قيامة) في مادة (قوم) باب القاف."}, {"id": 39, "topic": "العربية تنعى حظها (حافظ إبراهيم) وإعراب المضارع", "type": "mcq", "q": "أي التعبيرات الآتية يُعد الصواب اللغوي وفق قسم الأخطاء الشائعة في النص الرابع؟", "options": ["فلان كُفْئ، وهي عضوة، وهذا أمر هامّ", "فلان كُفْء، وهي عضوٌ، وهذا أمر مهمّ", "فلان كُفْء، وهي عضوة، وهذا أمر هامّ", "فلان كُفْئ، وهي عضوٌ، وهذا أمر مهمّ"], "answer": 1, "exp": "الصواب الوارد في النص الرابع: فلان كُفْء (لا كُفْئ)، وهي عضوٌ (لا عضوة)، وأمر مهمّ (لا هامّ)."}, {"id": 40, "topic": "العربية تنعى حظها (حافظ إبراهيم) وإعراب المضارع", "type": "tf", "q": "استخدم حافظ إبراهيم أسلوب التشخيص منذ مطلع القصيدة حيث جعل اللغة العربية إنساناً يتكلم ويتحدث عن نفسه.", "options": ["صح", "خطأ"], "answer": 0, "exp": "ذكرت الوقفات الجمالية أن الشاعر استخدم التشخيص من أول القصيدة في قوله: «رجعت لنفسي فاتهمت حصاتي»."}, {"id": 41, "topic": "العربية تنعى حظها (حافظ إبراهيم) وإعراب المضارع", "type": "tf", "q": "كلمة «اللُّوثة» (بالضم) في قصيدة حافظ إبراهيم تعني الفصاحة والبيان، و«الرموس» تعني الحدائق.", "options": ["صح", "خطأ"], "answer": 1, "exp": "اللُّوثة (بالضم) تعني عدم الإبانة، والرموس تعني القبور."}, {"id": 42, "topic": "العربية تنعى حظها (حافظ إبراهيم) وإعراب المضارع", "type": "tf", "q": "من أدوات الجزم التي تجزم فعلاً مضارعاً واحداً: لم، لمّا، لام الأمر، ولا الناهية.", "options": ["صح", "خطأ"], "answer": 0, "exp": "تنقسم الجوازم إلى نوعين: ما يجزم فعلاً واحداً (لم، لمّا، لام الأمر، لا الناهية)، وما يجزم فعلين وهو أدوات الشرط الجازمة."}, {"id": 43, "topic": "العربية تنعى حظها (حافظ إبراهيم) وإعراب المضارع", "type": "tf", "q": "كُتبت الألف في الفعل «سقى» مقصورة لأنها ثالثة وأصلها واو.", "options": ["صح", "خطأ"], "answer": 1, "exp": "كُتبت الألف في «سقى» مقصورة لأنها ثالثة وأصلها ياء، بدليل مضارعها «يسقي»."}, {"id": 44, "topic": "حول لفظ قرآني وأدب السيرة الذاتية", "type": "mcq", "q": "كم مجلساً ضمّ كتاب «الأمالي» للشريف المرتضى، وكم تلميذاً كان يتسع له المجلس الواحد؟", "options": ["أربعين مجلساً ويتسع لمئة تلميذ", "ستين مجلساً ويتسع لمئتي تلميذ", "ثمانين مجلساً ويتسع لأربعمئة تلميذ", "مئة مجلس ويتسع لألف تلميذ"], "answer": 2, "exp": "ضم كتاب «الأمالي» ثمانين مجلساً، وذكر المؤرخون أن المجلس الواحد للشريف المرتضى يتسع لأربعمئة تلميذ."}, {"id": 45, "topic": "حول لفظ قرآني وأدب السيرة الذاتية", "type": "mcq", "q": "أي المعاني الآتية استبعده الشريف المرتضى لحرف (أو) في قوله تعالى: ﴿فَهِيَ كَالْحِجَارَةِ أَوْ أَشَدُّ قَسْوَةً﴾؟", "options": ["الإباحة", "التفصيل والتمييز", "بمعنى (الواو) أو بمعنى (بل)", "الشك"], "answer": 3, "exp": "الشك لا يجوز على الله، ولذلك عرض الشريف المرتضى أربعة وجوه لـ (أو): الإباحة، والتفصيل والتمييز، وبمعنى الواو، وبمعنى بل."}, {"id": 46, "topic": "حول لفظ قرآني وأدب السيرة الذاتية", "type": "mcq", "q": "ما القصيدة التي لم يعرفها أ.د. محمد حسان الطيان إلا في محاضرة التطبيق النحوي يوم الأربعاء لدى الأستاذ عاصم بهجة البيطار؟", "options": ["رائعة مجنون ليلى المسماة (المؤنسة)", "لامية العرب للشنفرى", "معلقة امرئ القيس", "بائية أبي تمام في فتح عمورية"], "answer": 0, "exp": "ذكر الطيان أنه ما عرف رائعة مجنون ليلى المسماة (المؤنسة) إلا في محاضرة التطبيق النحوي يوم الأربعاء للأستاذ عاصم البيطار."}, {"id": 47, "topic": "حول لفظ قرآني وأدب السيرة الذاتية", "type": "mcq", "q": "ما عنوان المقال الذي نشره أ.د. محمد حسان الطيان في مجلة الفيصل حول أفعال اللفيف المفروق مثل (قِ، عِ، فِ، لِ)؟", "options": ["أفعال العربية الشاذة", "ما بني من الأفعال على حرف واحد", "عجائب النحو والصرف", "من رجالات دمشق"], "answer": 1, "exp": "جمع الطيان الأفعال المبنية على حرف واحد ونشرها مع قصتها الطريفة في مجلة الفيصل بعنوان «ما بني من الأفعال على حرف واحد»."}, {"id": 48, "topic": "حول لفظ قرآني وأدب السيرة الذاتية", "type": "mcq", "q": "ما البحر العروضي الذي تعثّر الكاتب في تقطيع أبياته عند الأستاذ أحمد راتب النفاخ ووصفه النفاخ بأنه من أعسر البحور؟", "options": ["الطويل", "البسيط", "المنسرح", "الكامل"], "answer": 2, "exp": "تعثر الكاتب في تقطيع أبيات بحر المنسرح، وبيّن النفاخ أنه من أعسر البحور لأن تفعيلاته غير منتظمة (مستفعلن مفعولاتُ مفتعلن)."}, {"id": 49, "topic": "حول لفظ قرآني وأدب السيرة الذاتية", "type": "tf", "q": "مدح أبو العلاء المعري أستاذه الشريف المرتضى بقوله: «لو جئته لرأيت الناس في رجل / والدهر في ساعة، والأرض في دار».", "options": ["صح", "خطأ"], "answer": 0, "exp": "ورد في مقال د. محمد رجب البيومي أن أبا العلاء المعري مدح أستاذه الشريف المرتضى بهذا البيت على ضنّه بالمديح أحياناً."}, {"id": 50, "topic": "حول لفظ قرآني وأدب السيرة الذاتية", "type": "tf", "q": "كانت المحاضرة الأولى للأستاذ أحمد راتب النفاخ مليئة بالترحيب والمرح والطُّرف النادرة على غرار محاضرة الأستاذ عاصم البيطار.", "options": ["صح", "خطأ"], "answer": 1, "exp": "كانت المحاضرة الأولى للنفاخ مختلفة جداً؛ فلا حفاوة ولا ترحيب، وإنما حزم وعزم وجد ورصانة منذ اللحظة الأولى."}, {"id": 51, "topic": "حول لفظ قرآني وأدب السيرة الذاتية", "type": "tf", "q": "من التعليمات الثلاث التي وضعها الأستاذ أحمد راتب النفاخ في أول محاضرة: تخصيص المقاعد الثلاثة الأولى للطالبات، ومنع المقاطعة أثناء الشرح، وإغلاق الباب بعد دخوله.", "options": ["صح", "خطأ"], "answer": 0, "exp": "بدأ النفاخ محاضرته الأولى بسرد هذه التعليمات الثلاث المشددة وطلب مراعاتها."}, {"id": 52, "topic": "حول لفظ قرآني وأدب السيرة الذاتية", "type": "tf", "q": "وصف أ.د. محمد حسان الطيان شيخه أحمد راتب النفاخ بأنه كان معلماً مرناً ومفهّماً أكثر من كونه عالماً متبحراً.", "options": ["صح", "خطأ"], "answer": 1, "exp": "على العكس؛ وصفه الطيان بأنه «كان عالماً ولم يكُ معلّماً، وكان فاهماً ولم يكُ مفهّماً، وكان أستاذاً ولم يكُ مدرّساً» لافتقاره إلى مرونة التدريس."}, {"id": 53, "topic": "السيرة النسائية والأسلوب (الزيات)", "type": "mcq", "q": "بمَ شبّه د. إيهاب النجدي سيرة بنت الشاطئ «على الجسر» التي رثت بها زوجها الشيخ أمين الخولي؟", "options": ["بكتاب الأيام لطه حسين", "بملحمة شعرية تاريخية", "برسالة الغفران لأبي العلاء المعري", "بضريح «تاج محل» الذي أقامه الملك شاه جهان لزوجته المحبوبة"], "answer": 3, "exp": "أشار المقال إلى أنها سعت لتقيم ضريحاً باذخاً بالكلمات يعادل ضريح «تاج محل» الذي بناه شاه جهان لزوجته المحبوبة."}, {"id": 54, "topic": "السيرة النسائية والأسلوب (الزيات)", "type": "mcq", "q": "ما الحركة السردية الأكثر ظهوراً في سيرة «على الجسر» والتي يتساوى فيها زمن الخطاب وزمن الحدث بدرجة كبيرة بتعبير جينيت؟", "options": ["المشهد", "التلخيص", "الحذف الزمني", "الاستباق"], "answer": 0, "exp": "يمثل «المشهد» الحركة السردية الأكثر ظهوراً في سيرة «على الجسر»، وفيه يتساوى زمن الخطاب وزمن الحدث بدرجة كبيرة."}, {"id": 55, "topic": "السيرة النسائية والأسلوب (الزيات)", "type": "mcq", "q": "كم كان عمر فدوى طوقان عند صدور الطبعة الأولى من سيرتها الذاتية «رحلة جبلية.. رحلة صعبة»؟", "options": ["خمسين عاماً", "ثمانية وستين عاماً", "أربعين عاماً", "خمسة وعشرين عاماً"], "answer": 1, "exp": "ذكر المقال أن عمر فدوى طوقان عند صدور الطبعة الأولى من سيرتها كان ثمانية وستين عاماً."}, {"id": 56, "topic": "السيرة النسائية والأسلوب (الزيات)", "type": "mcq", "q": "ما ركنا أصالة الأسلوب كما حددهما أحمد حسن الزيات في مقاله «الأسلوب»؟", "options": ["السجع المرصع والبديع المتكلف", "الإطالة والتكرار اللفظي", "خصوصية اللفظ وطرافة العبارة", "الغموض والرمز المغلق"], "answer": 2, "exp": "حدد الزيات ركني أصالة الأسلوب بـ: خصوصية اللفظ (الركن الأول) وطرافة العبارة (الركن الآخر)."}, {"id": 57, "topic": "السيرة النسائية والأسلوب (الزيات)", "type": "mcq", "q": "لماذا اعترض الشاعر ابن هرمة على إنشاد بيته بلفظ «قائماً» بدلاً من «واقفاً»؟", "options": ["لأن «قائماً» تكسر وزن البيت الشعري", "لأن «قائماً» لفظة عامية غير فصيحة", "لأن «واقفاً» تدل على الجلوس الطويل", "لأن القيام يقتضي الدوام والثبوت، أما الوقوف فلا يقتضيهما"], "answer": 3, "exp": "جاء في هامش المقال أن القيام يقتضي الدوام والثبوت، والوقوف لا يقتضيهما، ولذلك يقال: وقف الحجيج بعرفة ولا يقال قام."}, {"id": 58, "topic": "السيرة النسائية والأسلوب (الزيات)", "type": "tf", "q": "يرى د. إيهاب النجدي أن الألم يمثل قوام السيرة الذاتية النسائية وباعثاً رئيساً لكتابتها لدى كل من عائشة عبد الرحمن وفدوى طوقان.", "options": ["صح", "خطأ"], "answer": 0, "exp": "افتتح د. إيهاب النجدي مقاله بأن الألم قوام السيرة الذاتية النسائية ودافع مشترك وباعث رئيس لكتابتها."}, {"id": 59, "topic": "السيرة النسائية والأسلوب (الزيات)", "type": "tf", "q": "يرى أحمد حسن الزيات أن «الطبيعة» في الأسلوب موهبة فطرية تُوهب ولا تُكتسب، وتتحقق بإرسال الكلام على السجية دون رويّة أو تنقيح.", "options": ["صح", "خطأ"], "answer": 1, "exp": "أكد الزيات أن الطبيعة في الأسلوب ليست إرسال الكلام على السجية بلا روية، بل هي نتيجة النظر الطويل والجهد المتصل؛ فهي تُكسب ولا توهب."}, {"id": 60, "topic": "السيرة النسائية والأسلوب (الزيات)", "type": "tf", "q": "صرّحت فدوى طوقان في مقدمة سيرتها الذاتية بأنها فتحت خزائن حياتها كلها دون تحفّظ في البوح.", "options": ["صح", "خطأ"], "answer": 1, "exp": "لم يكن البوح شاملاً لكل الزوايا؛ فقد أقرّت صراحة في الميثاق الأوتوبيوغرافي للمقدمة بقولها: «لم أفتح خزائن حياتي كلها»."}]}];
+    const STORAGE_KEY = "ar113_basem_hamada_v1";
+    const ARABIC_LETTERS = ["أ", "ب", "ج", "د"];
+
+    const state = {
+      activeUnitId: UNITS_DATA[0] ? UNITS_DATA[0].id : 1,
+      statusFilter: "all",
+      topicFilter: "all",
+      searchQuery: "",
+      answers: {}
+    };
+
+    function loadAnswers() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") state.answers = parsed;
+        }
+      } catch (e) {
+        state.answers = {};
+      }
+    }
+
+    function saveAnswers() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.answers));
+      } catch (e) {}
+    }
+
+    function getUnitAnswers(unitId) {
+      if (!state.answers[unitId]) state.answers[unitId] = {};
+      return state.answers[unitId];
+    }
+
+    function getUnitStats(unit) {
+      const ua = getUnitAnswers(unit.id);
+      let answered = 0, correct = 0, wrong = 0;
+      for (const q of unit.questions) {
+        if (ua[q.id] !== undefined) {
+          answered++;
+          if (ua[q.id] === q.answer) correct++;
+          else wrong++;
+        }
+      }
+      const total = unit.questions.length;
+      const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      const completionPct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      return { total, answered, correct, wrong, pct, completionPct };
+    }
+
+    function getActiveUnit() {
+      return UNITS_DATA.find(u => u.id === state.activeUnitId) || UNITS_DATA[0];
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderGlobalHeader() {
+      let totalQ = 0, totalAns = 0, totalCor = 0, completedUnits = 0;
+      for (const u of UNITS_DATA) {
+        const s = getUnitStats(u);
+        totalQ += s.total;
+        totalAns += s.answered;
+        totalCor += s.correct;
+        if (s.total > 0 && s.answered === s.total) completedUnits++;
+      }
+      const acc = totalAns > 0 ? Math.round((totalCor / totalAns) * 100) : 0;
+      document.getElementById("globalAnswered").textContent = `${totalAns} / ${totalQ}`;
+      document.getElementById("globalPct").textContent = `${acc}%`;
+      document.getElementById("unitsCompletedBadge").textContent = `${completedUnits} من ${UNITS_DATA.length} وحدات مكتملة`;
+    }
+
+    function renderUnitsNav() {
+      const nav = document.getElementById("unitsNav");
+      nav.innerHTML = UNITS_DATA.map(u => {
+        const s = getUnitStats(u);
+        const isActive = u.id === state.activeUnitId;
+        let statusText = "لم تبدأ", statusClass = "";
+        if (s.answered === s.total && s.total > 0) {
+          statusText = "مكتملة";
+          statusClass = "done";
+        } else if (s.answered > 0) {
+          statusText = "قيد الحل";
+          statusClass = "in-progress";
+        }
+        return `
+          <button type="button" class="unit-tab ${isActive ? "active" : ""}" data-unit-id="${u.id}">
+            <div class="unit-tab-top">
+              <span class="unit-num">${escapeHtml(u.shortTitle)}</span>
+              <span class="unit-status-pill ${statusClass}">${statusText}</span>
+            </div>
+            <div class="unit-tab-title" title="${escapeHtml(u.title)}">${escapeHtml(u.title)}</div>
+            <div class="unit-mini-bar"><div class="unit-mini-fill" style="width:${s.completionPct}%"></div></div>
+            <div class="unit-mini-meta">
+              <span>${s.answered} / ${s.total}</span>
+              <span>${s.answered > 0 ? s.pct + "% صواب" : "—"}</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderDashboard() {
+      const unit = getActiveUnit();
+      const s = getUnitStats(unit);
+
+      document.getElementById("unitKicker").textContent = `AR113 · ${unit.shortTitle} · ${s.total} سؤال`;
+      document.getElementById("unitTitle").textContent = unit.title;
+      document.getElementById("unitSubtitle").textContent = unit.subtitle;
+
+      document.getElementById("statAnswered").textContent = `${s.answered} / ${s.total}`;
+      document.getElementById("statCorrect").textContent = String(s.correct);
+      document.getElementById("statWrong").textContent = String(s.wrong);
+      document.getElementById("statPct").textContent = `${s.pct}%`;
+
+      document.getElementById("progressText").textContent = `${s.completionPct}% (${s.answered} من ${s.total})`;
+      document.getElementById("progressFill").style.width = `${s.completionPct}%`;
+
+      document.getElementById("cntAll").textContent = String(s.total);
+      document.getElementById("cntUnanswered").textContent = String(s.total - s.answered);
+      document.getElementById("cntWrong").textContent = String(s.wrong);
+      document.getElementById("cntCorrect").textContent = String(s.correct);
+
+      document.querySelectorAll(".pill[data-status]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.status === state.statusFilter);
+      });
+
+      const topicCounts = new Map();
+      for (const q of unit.questions) {
+        topicCounts.set(q.topic, (topicCounts.get(q.topic) || 0) + 1);
+      }
+
+      const topicPills = document.getElementById("topicPills");
+      let html = `<button type="button" class="pill ${state.topicFilter === "all" ? "active" : ""}" data-topic="all">كل المواضيع (${s.total})</button>`;
+      for (const [topic, count] of topicCounts.entries()) {
+        const active = state.topicFilter === topic ? "active" : "";
+        html += `<button type="button" class="pill ${active}" data-topic="${escapeHtml(topic)}">${escapeHtml(topic)} (${count})</button>`;
+      }
+      topicPills.innerHTML = html;
+    }
+
+    function renderQuestions() {
+      const unit = getActiveUnit();
+      const ua = getUnitAnswers(unit.id);
+      const qTerm = state.searchQuery.trim().toLowerCase();
+
+      const filtered = unit.questions.filter(q => {
+        const picked = ua[q.id];
+        if (state.statusFilter === "unanswered" && picked !== undefined) return false;
+        if (state.statusFilter === "correct" && picked !== q.answer) return false;
+        if (state.statusFilter === "wrong" && (picked === undefined || picked === q.answer)) return false;
+        if (state.topicFilter !== "all" && q.topic !== state.topicFilter) return false;
+        if (qTerm) {
+          const haystack = (q.q + " " + q.topic + " " + q.options.join(" ")).toLowerCase();
+          if (!haystack.includes(qTerm)) return false;
+        }
+        return true;
+      });
+
+      const list = document.getElementById("questionsList");
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty-state">لا توجد أسئلة تطابق الفلتر الحالي في هذه الوحدة.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(q => {
+        const picked = ua[q.id];
+        const isAnswered = picked !== undefined;
+        const isCorrect = isAnswered && picked === q.answer;
+        const cardState = isAnswered ? (isCorrect ? "is-correct" : "is-wrong") : "";
+        const typeLabel = q.type === "tf" ? "صح أو خطأ" : "اختيار من متعدد";
+
+        const optsHtml = q.options.map((opt, idx) => {
+          let cls = "";
+          if (isAnswered) {
+            if (idx === q.answer) cls = "opt-correct";
+            else if (idx === picked && picked !== q.answer) cls = "opt-wrong";
+          }
+          const badge = q.type === "tf" ? (idx === 0 ? "✓" : "✕") : (ARABIC_LETTERS[idx] || String(idx + 1));
+          return `
+            <button type="button" class="opt-btn ${cls}" data-qid="${q.id}" data-opt="${idx}" ${isAnswered ? "disabled" : ""}>
+              <span class="opt-letter">${badge}</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>
+          `;
+        }).join("");
+
+        const expHtml = isAnswered && q.exp
+          ? `<div class="q-exp"><strong>${isCorrect ? "إجابة صحيحة:" : "توضيح:"}</strong> ${escapeHtml(q.exp)}</div>`
+          : "";
+
+        const clearBtn = isAnswered
+          ? `<button type="button" class="q-clear-btn" data-clear-qid="${q.id}">إعادة السؤال</button>`
+          : "";
+
+        return `
+          <article class="q-card ${cardState}">
+            <div class="q-meta">
+              <div class="q-tags">
+                <span class="q-num">سؤال ${q.id}</span>
+                <span class="q-topic">${escapeHtml(q.topic)}</span>
+                <span class="q-type">· ${typeLabel}</span>
+              </div>
+              ${clearBtn}
+            </div>
+            <div class="q-text">${escapeHtml(q.q)}</div>
+            <div class="options-grid">${optsHtml}</div>
+            ${expHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderTopicSummary() {
+      const unit = getActiveUnit();
+      const ua = getUnitAnswers(unit.id);
+      const map = new Map();
+
+      for (const q of unit.questions) {
+        if (!map.has(q.topic)) map.set(q.topic, { total: 0, answered: 0, correct: 0 });
+        const entry = map.get(q.topic);
+        entry.total++;
+        if (ua[q.id] !== undefined) {
+          entry.answered++;
+          if (ua[q.id] === q.answer) entry.correct++;
+        }
+      }
+
+      const tbody = document.getElementById("topicSummaryBody");
+      tbody.innerHTML = Array.from(map.entries()).map(([topic, d]) => {
+        const pct = d.answered > 0 ? Math.round((d.correct / d.answered) * 100) : null;
+        return `
+          <tr data-summary-topic="${escapeHtml(topic)}">
+            <td><strong>${escapeHtml(topic)}</strong></td>
+            <td>${d.total}</td>
+            <td>${d.answered}</td>
+            <td>${d.correct}</td>
+            <td>
+              <div class="pct-bar-cell">
+                <span>${pct === null ? "—" : pct + "%"}</span>
+                <div class="pct-mini"><div class="pct-mini-fill" style="width:${pct || 0}%"></div></div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      renderGlobalHeader();
+      renderUnitsNav();
+      renderDashboard();
+      renderQuestions();
+      renderTopicSummary();
+    }
+
+    document.getElementById("unitsNav").addEventListener("click", e => {
+      const btn = e.target.closest(".unit-tab");
+      if (!btn) return;
+      state.activeUnitId = Number(btn.dataset.unitId);
+      state.statusFilter = "all";
+      state.topicFilter = "all";
+      state.searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      renderAll();
+    });
+
+    document.querySelectorAll(".pill[data-status]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.statusFilter = btn.dataset.status;
+        renderDashboard();
+        renderQuestions();
+      });
+    });
+
+    document.getElementById("topicPills").addEventListener("click", e => {
+      const btn = e.target.closest(".pill[data-topic]");
+      if (!btn) return;
+      state.topicFilter = btn.dataset.topic;
+      renderDashboard();
+      renderQuestions();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.searchQuery = e.target.value;
+      renderQuestions();
+    });
+
+    document.getElementById("questionsList").addEventListener("click", e => {
+      const optBtn = e.target.closest(".opt-btn");
+      if (optBtn && !optBtn.disabled) {
+        const qid = Number(optBtn.dataset.qid);
+        const optIdx = Number(optBtn.dataset.opt);
+        const unit = getActiveUnit();
+        const ua = getUnitAnswers(unit.id);
+        ua[qid] = optIdx;
+        saveAnswers();
+        renderAll();
+        return;
+      }
+
+      const clearBtn = e.target.closest(".q-clear-btn");
+      if (clearBtn) {
+        const qid = Number(clearBtn.dataset.clearQid);
+        const unit = getActiveUnit();
+        const ua = getUnitAnswers(unit.id);
+        delete ua[qid];
+        saveAnswers();
+        renderAll();
+      }
+    });
+
+    document.getElementById("topicSummaryBody").addEventListener("click", e => {
+      const row = e.target.closest("tr[data-summary-topic]");
+      if (!row) return;
+      state.topicFilter = row.dataset.summaryTopic;
+      state.statusFilter = "all";
+      renderDashboard();
+      renderQuestions();
+      document.getElementById("questionsList").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("scrollSummaryBtn").addEventListener("click", () => {
+      document.getElementById("topicSummarySection").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    const resetModal = document.getElementById("resetModal");
+    document.getElementById("resetUnitBtn").addEventListener("click", () => {
+      const unit = getActiveUnit();
+      document.getElementById("resetModalDesc").textContent =
+        `هل تريد مسح جميع إجاباتك في ${unit.shortTitle} (${unit.title}) والبدء من جديد؟`;
+      resetModal.classList.add("open");
+    });
+
+    document.getElementById("cancelResetBtn").addEventListener("click", () => {
+      resetModal.classList.remove("open");
+    });
+
+    resetModal.addEventListener("click", e => {
+      if (e.target === resetModal) resetModal.classList.remove("open");
+    });
+
+    document.getElementById("confirmResetBtn").addEventListener("click", () => {
+      const unit = getActiveUnit();
+      state.answers[unit.id] = {};
+      saveAnswers();
+      resetModal.classList.remove("open");
+      renderAll();
+    });
+
+    loadAnswers();
+    renderAll();
+  </script>
+</body>
+</html>
